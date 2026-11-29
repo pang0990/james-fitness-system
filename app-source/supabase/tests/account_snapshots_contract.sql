@@ -48,7 +48,39 @@ declare
   v_revision bigint;
   v_count integer;
 begin
+  -- Missing/NULL/incorrect revision must never create a snapshot.
+  declare
+    v_bad jsonb;
+  begin
+    foreach v_bad in array array[null::jsonb, 'null'::jsonb, '{}'::jsonb,
+      '{"revision":null}'::jsonb, '{"revision":"0"}'::jsonb, '[]'::jsonb]
+    loop
+      begin
+        perform public.jfs_save_account_snapshot(0, v_bad);
+        raise exception 'Invalid snapshot was accepted';
+      exception when raise_exception then
+        if sqlerrm <> 'JFS_INVALID_SNAPSHOT' then raise; end if;
+      end;
+    end loop;
+    if exists (select 1 from public.jfs_account_snapshots) then
+      raise exception 'Invalid input created a row';
+    end if;
+  end;
+
+  -- Modern PostgREST role claim, independent of the legacy role GUC.
+  perform set_config('request.jwt.claim.role','',true);
+  perform set_config('request.jwt.claims','{"role":"authenticated","sub":"11111111-1111-4111-8111-111111111111"}',true);
   v_revision := public.jfs_save_account_snapshot(0, '{"revision":0,"sessions":[]}'::jsonb);
+  -- A non-authenticated role must not gain write access.
+  perform set_config('request.jwt.claims','{"role":"anon"}',true);
+  begin
+    perform public.jfs_save_account_snapshot(1, '{"revision":1}'::jsonb);
+    raise exception 'Wrong JWT role was accepted';
+  exception when raise_exception then
+    if sqlerrm <> 'JFS_AUTH_REQUIRED' then raise; end if;
+  end;
+  perform set_config('request.jwt.claims','',true);
+  perform set_config('request.jwt.claim.role','authenticated',true);
   if v_revision <> 1 then raise exception 'Owner A first revision invalid'; end if;
   select count(*) into v_count from public.jfs_account_snapshots;
   if v_count <> 1 then raise exception 'Owner A cannot read own row'; end if;
