@@ -35,11 +35,14 @@ declare
   v_revision bigint;
 begin
   if v_owner is null or
-     current_setting('request.jwt.claim.role', true) is distinct from 'authenticated'
+     coalesce(
+       nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role',
+       nullif(current_setting('request.jwt.claim.role', true), '')
+     ) is distinct from 'authenticated'
   then raise exception 'JFS_AUTH_REQUIRED'; end if;
   if p_expected_revision is null or p_expected_revision < 0
-     or jsonb_typeof(p_state) <> 'object'
-     or jsonb_typeof(p_state->'revision') <> 'number'
+     or jsonb_typeof(p_state) is distinct from 'object'
+     or jsonb_typeof(p_state->'revision') is distinct from 'number'
      or octet_length(p_state::text) > 8388608 then
     raise exception 'JFS_INVALID_SNAPSHOT';
   end if;
