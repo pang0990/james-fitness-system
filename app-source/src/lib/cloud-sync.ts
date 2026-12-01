@@ -73,7 +73,16 @@ export async function pushCloudSnapshot(
 }
 
 export function cloudErrorMessage(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error);
+  // PostgREST errors are often plain objects, not native Error instances.
+  // Preserve their code/message so the UI can distinguish conflicts from
+  // a missing schema without exposing raw database details to the user.
+  const fields = error !== null && typeof error === "object"
+    ? error as { code?: unknown; message?: unknown }
+    : null;
+  const message = fields
+    ? [fields.code, fields.message].filter((value): value is string =>
+        typeof value === "string").join(" ")
+    : String(error);
   if (/JFS_SYNC_CONFLICT|23505|409/.test(message)) return "兩部裝置的資料版本不同，請先解決同步衝突。";
   if (/does not exist|schema cache|PGRST202|PGRST205/i.test(message))
     return "雲端資料庫尚未完成啟用。紀錄仍安全保存在這台裝置。";
