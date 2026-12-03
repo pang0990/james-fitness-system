@@ -133,6 +133,7 @@ export function OnboardingWizard({ path, notify }: { path:string; notify: (s?:st
   }
   return (
     <div className="daily-page onboarding-wizard">
+      {step==="basic"&&<img className="onboarding-entry-art" src={(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/brand/rc03/VIS-010-onboarding.svg"} alt="" width={1280} height={800}/>}
       <div className="onboarding-title">
         <span className="eyebrow">JAMES FITNESS SYSTEM · INITIAL SETUP</span>
         <h1>{({basic:"Basic Information",goal:"Your Goal",activity:"Activity Profile",safety:"Safety Check",result:"Your Starting Point"} as Record<Step,string>)[step]}</h1>
