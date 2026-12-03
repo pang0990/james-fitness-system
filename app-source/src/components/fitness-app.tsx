@@ -96,8 +96,8 @@ export function FitnessApp({ path }: { path: string }) {
     <div
       className={
         path === "training/session"
-          ? `app page-${section} workout-active`
-          : `app page-${section} ${["today", "nutrition", "training", "progress"].includes(section) ? "jfs3-shell" : ""}`
+          ? `app jfs-desktop-v06 page-${section} workout-active`
+          : `app jfs-desktop-v06 page-${section} ${["today", "nutrition", "training", "progress"].includes(section) ? "jfs3-shell" : ""}`
       }
     >
       <AppSidebar section={section} />
