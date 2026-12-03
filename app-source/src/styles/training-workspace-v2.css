@@ -1,0 +1,61 @@
+/* Training Workspace V2 — independent desktop and mobile layouts, shared Training Core. */
+.app .training-workspace-v2 .training-home {width:100%;max-width:none;margin:0;padding:0;gap:14px;}
+.app .training-workspace-v2 .training-v2-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0;}
+.app .training-v2-metrics > .card {display:flex;flex-direction:column;gap:7px;padding:14px;min-width:0;}
+.app .training-v2-metrics > .card > small {font-size:12px;color:var(--muted);}
+.app .training-v2-metrics > .card > strong {font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums;}
+.app .training-v2-metrics > .card > strong small {font-size:12px;font-weight:500;color:var(--muted);}
+.app .training-workspace-v2 .training-v2-empty {min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:16px;}
+.app .training-v2-empty > svg {color:#4c7437;}
+.app .training-v2-empty h3,.app .training-v2-empty p {margin:0;}
+.app .training-workspace-v2 .training-v3-exercise {min-height:64px;border:0;border-bottom:1px solid var(--line);border-radius:0;}
+.app .training-workspace-v2 .training-v3-exercise:last-child {border-bottom:0;}
+.app .training-workspace-v2 .training-v3-exercise-info strong {overflow-wrap:anywhere;}
+.app .training-workspace-v2 .training-v3-exercise-art {width:38px;height:38px;border-radius:9px;}
+.app .training-workspace-v2 .training-week-days a {border:1px solid var(--line);border-radius:10px;min-height:92px;}
+.app .training-workspace-v2 .training-week-days a[aria-current="date"] {background:#e1ead7;color:#355825;border-color:#769d60;}
+.app .training-workspace-v2 .training-week-days a > span {font-size:11px;overflow-wrap:anywhere;}
+.app .training-workspace-v2 .training-week > p {font-size:11px;line-height:1.5;margin:10px 0 0;}
+.app .training-workspace-v2 .training-quick-links {margin:0;gap:8px;}
+.app .training-workspace-v2 .training-quick-links a {border:1px solid var(--line);border-radius:10px;background:white;min-height:48px;padding:10px 12px;font-size:13px;}
+.app .training-workspace-v2 .training-plan-summary {padding:14px;background:white;border:1px solid var(--line);border-radius:12px;}
+.app .training-workspace-v2 .training-add-session {min-height:44px;}
+.app .training-workspace-v2 .rc03-training-banner {border:1px solid #d4e1cb;min-height:180px;padding:20px;}
+.app .training-workspace-v2 .rc03-training-banner .training-v3-heading h2 {font-size:clamp(22px,2.2vw,32px);letter-spacing:-.025em;}
+.app .training-workspace-v2 .training-cycle-overview-metrics > div {background:#f4f5f3;padding:12px;border-radius:9px;}
+.app .training-workspace-v2 .training-cycle-overview-note {font-size:11px;}
+@media(min-width:1024px){
+ .app.jfs-desktop-v06 .daily-page.training-workspace-v2 {width:100%;max-width:none;margin:0;gap:16px;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(265px,1fr);grid-template-areas:"hero hero" "metrics metrics" "plan week" "plan cycle" "recent pending" "sessions sessions" "summary summary" "add add" "quick quick" "tools tools";align-items:start;gap:16px;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > * {grid-row:auto;grid-column:1/-1;min-width:0;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .rc03-training-banner {grid-area:hero;min-height:190px;padding:24px;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-v2-metrics {grid-area:metrics;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .rc03-training-table {grid-area:plan;align-self:stretch;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-week {grid-area:week;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-cycle-overview {grid-area:cycle;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .rc03-recent-training {grid-area:recent;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-pending {grid-area:pending;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-daily-sessions {grid-area:sessions;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-plan-summary {grid-area:summary;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-add-session {grid-area:add;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-quick-links {grid-area:quick;grid-template-columns:repeat(4,minmax(0,1fr));}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .training-home-tools {grid-area:tools;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3.rc03-no-cycle {grid-template-areas:"hero hero" "metrics metrics" "plan week" "recent cycle" "sessions sessions" "summary summary" "add add" "quick quick" "tools tools";}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3.rc03-no-cycle > .training-pending {display:none;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home .rc03-exercise-head {padding-left:64px;grid-template-columns:minmax(0,1fr) 72px 80px 76px 16px;}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home .training-v3-exercise {grid-template-columns:38px 18px minmax(0,1fr) 72px 80px 76px 16px;}
+}
+@media(min-width:1024px) and (max-width:1279px){
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 {grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "metrics" "plan" "week" "cycle" "recent" "pending" "sessions" "summary" "add" "quick" "tools";}
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3.rc03-no-cycle {grid-template-areas:"hero" "metrics" "plan" "week" "cycle" "recent" "sessions" "summary" "add" "quick" "tools";}
+}
+@media(max-width:1023px){
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-home.training-v3 {display:flex;flex-direction:column;gap:10px;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .rc03-training-banner {order:-2;min-height:0;padding:16px;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-v2-metrics {order:-1;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-v2-metrics > .card {padding:12px;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-v2-metrics > .card > strong {font-size:25px;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-week-days {gap:3px;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-week-days a {min-height:76px;padding:6px 1px;}
+ .app[data-mobile-design="v04"] .training-workspace-v2 .training-week-days a > span {font-size:10px;}
+}
