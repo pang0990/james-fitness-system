@@ -19,11 +19,13 @@ export function LineChart({
   points,
   unit,
   large = false,
+  color = "#dec083",
   onPointSelect,
 }: {
   points: Point[];
   unit: string;
   large?: boolean;
+  color?: string;
   onPointSelect?: (point: Point) => void;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
@@ -54,15 +56,15 @@ export function LineChart({
         aria-label={`${points.length} 筆紀錄趨勢，${min} 至 ${max} ${unit}`}
       >
         <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e6be75" stopOpacity=".34"/>
-          <stop offset="100%" stopColor="#bc8e50" stopOpacity="0"/>
+          <stop offset="0%" stopColor={color} stopOpacity=".34"/>
+          <stop offset="100%" stopColor={color} stopOpacity="0"/>
         </linearGradient></defs>
         {[.25,.5,.75,1].map(fraction=><line key={fraction} x1="30" x2="470"
           y1={height-25-(height-50)*(1-fraction)} y2={height-25-(height-50)*(1-fraction)}
           stroke="currentColor" strokeDasharray={fraction===1?"0":"2 5"} opacity=".10"/>)}
         {points.length>1&&<>
           <path d={area} fill={`url(#${gradientId})`}/>
-          <path d={curve} fill="none" stroke="#dec083" strokeWidth="2.3"
+          <path d={curve} fill="none" stroke={color} strokeWidth="2.3"
             strokeLinejoin="round" strokeLinecap="round"/>
         </>}
         {coords.map((c, i) => (
@@ -93,7 +95,7 @@ export function LineChart({
             <span>{points.at(-1)!.date}</span>
           </div>
           <p className="chart-readout" aria-live="polite">
-            {selected !== null
+            {selected !== null && points[selected]
               ? `${points[selected].date} · ${points[selected].value} ${unit}`
               : `${min} – ${max} ${unit}`}
           </p>
@@ -176,7 +178,8 @@ export function metricPoints(state: AppState, key: string): Point[] {
         key === "sets"
           ? sets.filter((s) => s.type === "working").length
           : sets.reduce((a, s) => a + s.weight * s.reps, 0);
-      map.set(s.date, (map.get(s.date) ?? 0) + v);
+      const recordedDate=s.workoutDate ?? s.date;
+      map.set(recordedDate, (map.get(recordedDate) ?? 0) + v);
     });
   return [...map]
     .sort()
