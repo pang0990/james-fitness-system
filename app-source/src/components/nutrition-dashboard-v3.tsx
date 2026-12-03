@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight,Plus,Utensils,Flame,Beef,Wheat,Droplet } from "lucide-react";
+import { ArrowRight,Plus,Utensils,Flame,Beef,Wheat,Droplet,BookOpen } from "lucide-react";
 import { DesktopMacroRing } from "./ui/desktop-charts";
 import { DesktopMetrics } from "./ui/desktop-metrics";
 import { useStore } from "@/lib/store";
@@ -83,9 +83,10 @@ export function NutritionDashboardV3({
         <Utensils size={15} aria-hidden="true" />
         {meals.length ? `今日 ${meals.length} 筆飲食紀錄` : "今天尚未記錄飲食"}
       </div>
+      <div className="rc03-nutrition-actions"><Link href="/nutrition/foods" className="text-link">常用食物</Link><Link href="/nutrition/recipes" className="text-link"><BookOpen size={16} aria-hidden="true"/> 食譜</Link>
       <UiButton tone="primary" className="nutrition-v3b-add" onClick={onAddMeal}>
         <Plus size={17} aria-hidden="true" /> 加入飲食
-      </UiButton>
+      </UiButton></div>
     </div>
     {!target && (
       <UiEmptyState title="尚未設定營養目標" description="設定目標後，這裡會呈現實際攝取與剩餘熱量。"
