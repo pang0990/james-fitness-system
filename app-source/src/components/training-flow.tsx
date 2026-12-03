@@ -819,6 +819,7 @@ export function TrainingFlow({
               <Link href="/training/plan" className="training-v3-edit" aria-label="編輯課表"><ChevronRight size={17}/></Link>
             </div>
             {heroExercises.length>0 && <div className="training-v3-exercises">
+              <div className="desktop-v06-only rc03-exercise-head" aria-hidden="true"><span>動作</span><span>計畫組數</span><span>目標次數</span><span/></div>
               {heroExercises.map((item,index)=><Link href={item.exerciseLibraryId ? `/training/exercises/detail?id=${encodeURIComponent(item.exerciseLibraryId)}` : "/training/plan"} className="training-v3-exercise" key={item.exerciseLibraryId ?? `${item.name}-${index}`} aria-label={item.exerciseLibraryId ? `查看${item.name}動作詳情` : `編輯${item.name}課表`}>
                 <span className="training-v3-exercise-art" aria-hidden="true"><Dumbbell size={20} strokeWidth={1.3}/></span>
                 <span className="training-v3-number">{index+1}</span>
@@ -826,6 +827,8 @@ export function TrainingFlow({
                   <strong>{item.name}</strong>
                   <small>{item.sets??"—"} × {item.reps??"未設定"}</small>
                 </span>
+                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.sets??"—"}</span>
+                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.reps??"—"}</span>
                 <ChevronRight size={14} aria-hidden="true"/>
               </Link>)}
             </div>}
