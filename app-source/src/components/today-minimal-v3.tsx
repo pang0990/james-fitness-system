@@ -2,15 +2,16 @@
 
 import { useState,type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight,ChevronRight,Droplet,Dumbbell,HeartPulse,Plus,Utensils } from "lucide-react";
+import { ArrowRight,ChevronRight,Droplet,Dumbbell,HeartPulse,Plus,Utensils,Weight } from "lucide-react";
 import { DesktopTrends } from "./ui/desktop-charts";
 import { DesktopMetrics } from "./ui/desktop-metrics";
+import { MobileSummary } from "./ui/mobile-summary";
 import { useStore } from "@/lib/store";
 import { activeCycle } from "@/lib/training-model";
 import { todayFocus } from "@/lib/today-focus";
 import { latestRecovery } from "@/lib/recovery";
 import {
-mealTotals,resolveDay,round,waterTotal,type RecoveryEntry,
+mealTotals,resolveDay,round,waterTotal,visibleMeasurements,type RecoveryEntry,
 } from "@/lib/domain";
 import { RecoveryQuickLog } from "./recovery-log";
 
@@ -43,6 +44,7 @@ export function TodayMinimalV3({ date, notify }: Props) {
   const hydrationTarget = state.profile?.waterTarget ?? 0;
   const waterPercentage = pct(hydration, hydrationTarget);
   const recovery = latestRecovery(state, date);
+  const latestWeight = visibleMeasurements(state).filter(m=>m.date<=date).at(-1);
   const dateObj = new Date(date + "T12:00:00");
   const dateDisplay = dateObj.toLocaleDateString("zh-TW", {
     month: "long", day: "numeric", weekday: "long",
@@ -96,6 +98,18 @@ export function TodayMinimalV3({ date, notify }: Props) {
           {label:"已完成訓練",value:state.sessions.filter(s=>s.status==="completed" && (s.workoutDate ?? s.date)===date).length,unit:"場",icon:Dumbbell},
         ]} />
 
+        <MobileSummary items={[
+          {label:"熱量",value:fmt(nutrition.kcal),unit:"kcal",amount:nutrition.kcal,target:target?.kcal,Icon:Utensils},
+          {label:"蛋白質",value:String(round(nutrition.p)),unit:"g",amount:nutrition.p,target:target?.p,Icon:Utensils},
+          {label:"飲水",value:fmt(hydration),unit:"ml",amount:hydration,target:hydrationTarget,Icon:Droplet},
+          {label:"最近體重",value:latestWeight?String(round(latestWeight.weight)):"—",unit:"kg",Icon:Weight},
+        ]}/>
+        <div className="mobile-v04-only mobile-v04-quick" aria-label="快速紀錄">
+          <button type="button" onClick={()=>setFoodOpen(true)}><Utensils size={18} aria-hidden="true"/>飲食</button>
+          <button type="button" onClick={()=>setWaterEdit(true)}><Droplet size={18} aria-hidden="true"/>飲水</button>
+          <button type="button" onClick={()=>setQuick({date,kind:"weight"})}><Weight size={18} aria-hidden="true"/>體重</button>
+          <button type="button" onClick={()=>setQuick({date,kind:"sleep"})}><HeartPulse size={18} aria-hidden="true"/>恢復</button>
+        </div>
         <UiSurface className="today-v3-nutrition jfs3-surface" aria-labelledby="today-v3-nutrition-title">
           <div className="jfs3-section-heading">
             <h2 id="today-v3-nutrition-title"><Utensils size={17} aria-hidden="true" /> 今日飲食</h2>
