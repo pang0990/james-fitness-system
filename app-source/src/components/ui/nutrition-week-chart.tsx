@@ -1,4 +1,5 @@
 import { addDays, mealTotals, visibleMeals, type AppState } from "@/lib/domain";
+import { BrandVisual } from "./brand-visual";
 import { EmptyTrendArtwork } from "./brand-artwork";
 
 /** Macro energy is estimated using 4/4/9, not substituted for logged kcal. */
@@ -24,7 +25,7 @@ export function NutritionWeekChart({state,date}:{state:AppState;date:string}){
         </div>)}
       </div>
       <details><summary>每日換算數值</summary><table><thead><tr><th>日期</th><th>蛋白質</th><th>碳水</th><th>脂肪</th></tr></thead><tbody>{rows.map(r=><tr key={r.day}><td>{r.day.slice(5)}</td>{(["p","c","f"] as const).map(k=><td key={k}>{r.logged?Math.round(r[k]):"—"}</td>)}</tr>)}</tbody></table></details>
-    </>:<div className="rc03-empty"><EmptyTrendArtwork/><p>尚無飲食紀錄</p></div>}
+    </>:<div className="rc03-empty"><BrandVisual id="VIS-011" className="rc03-empty-image" fallback={<EmptyTrendArtwork/>}/><p>尚無飲食紀錄</p></div>}
     <small>依 4/4/9 換算 kcal；可能與食物標示熱量不同。未記錄不視為零。</small>
   </section>;
 }
