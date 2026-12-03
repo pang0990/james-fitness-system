@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { MuscleProgress } from "./training-planning";
+import { EmptyTrendArtwork } from "./ui/brand-artwork";
 import { WeeklySummary } from "./weekly-summary";
 import { ActivityTrend } from "./activity-trend";
 import { recoveryEntries } from "@/lib/recovery";
@@ -62,6 +64,7 @@ export function ProgressDirection({ date }: { date: string }) {
   const avgSleep=recoveries.length>=3?String(round(recoveries.reduce((a,r)=>a+r.sleep,0)/recoveries.length)):"—";
   const avgSteps=stepsInRange.length?Math.round(stepsInRange.reduce((a,r)=>a+r.steps,0)/stepsInRange.length).toLocaleString("en-US"):"—";
   const metrics=[{label:"完成訓練",value:String(sessionCount),unit:"場",Icon:Dumbbell},{label:"平均蛋白質（有紀錄日）",value:avgProtein,unit:"g",Icon:Beef},{label:"平均睡眠",value:avgSleep,unit:"h",Icon:Moon},{label:"平均步數",value:avgSteps,unit:"步",Icon:Footprints}];
+  const cycle = activeCycle(state);
   const pending = state.recommendations.find((r) => r.status === "pending");
   const status = gain
     ? improved.length
@@ -135,7 +138,7 @@ export function ProgressDirection({ date }: { date: string }) {
       <UiSurface className="progress-v3-photos" aria-label="身體照片日誌">
         <div className="progress-v3-section-header"><h2>Photos</h2><span>BODY JOURNAL</span></div>
         <div className="progress-v3-photo-empty">
-          <span aria-hidden="true">◇</span>
+          <EmptyTrendArtwork/>
           <p>尚無身體照片紀錄</p>
           <small>目前版本未提供照片上傳；不會顯示示意人物照片。</small>
         </div>
@@ -152,6 +155,7 @@ export function ProgressDirection({ date }: { date: string }) {
             ? Math.round(stepsInRange.reduce((sum, row) => sum + row.steps, 0) / stepsInRange.length).toLocaleString("en-US")
             : "—"}</strong></div>
       </UiSurface>
+      {cycle && <UiSurface className="rc03-insight-muscles card" aria-label="目前 Cycle 肌群進度"><h2>本輪肌群完成度</h2><small>本輪 Cycle 目標，獨立於上方日期區間。</small><MuscleProgress cycle={cycle}/></UiSurface>}
       <WeeklySummary date={date} />
       <ActivityTrend date={date} />
       <UiSurface className="review-panel" aria-label="進度檢視">
