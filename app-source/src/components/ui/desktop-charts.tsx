@@ -1,5 +1,6 @@
 import { addDays, type AppState } from "@/lib/domain";
 import { metricPoints, LineChart, type Point } from "../trends";
+import { EmptyTrendArtwork } from "./brand-artwork";
 
 function DailyBars({ points, start, end, unit, color }: {
   points: Point[]; start: string; end: string; unit: string; color: string;
@@ -7,7 +8,7 @@ function DailyBars({ points, start, end, unit, color }: {
   const count = Math.max(1, Math.round((Date.parse(end)-Date.parse(start))/86400000)+1);
   const maximum = Math.max(1, ...points.map(p=>p.value));
   const step = 410/count;
-  if (!points.length) return <p className="chart-empty">此期間尚無紀錄</p>;
+  if (!points.length) return <div className="desktop-chart-empty"><EmptyTrendArtwork/><p>此期間尚無紀錄</p></div>;
   return <>
     <svg viewBox="0 0 480 175" role="img" aria-label={`每日紀錄，${unit}，${points.length} 天`}>
       {[0,.5,1].map(f=><g key={f}><line x1="55" x2="465" y1={150-f*125} y2={150-f*125} stroke="currentColor" opacity=".13"/><text x="49" y={153-f*125} textAnchor="end" fontSize="10" fill="currentColor">{Math.round(maximum*f).toLocaleString()}</text></g>)}
