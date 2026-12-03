@@ -18,6 +18,7 @@ import { WeeklyCheckin } from "./weekly-checkin";
 import Link from "next/link";
 import { NutritionV2 } from "./daily";
 import { TodayMinimalV3 } from "./today-minimal-v3";
+import { MobileExplore } from "./ui/mobile-explore";
 import { AppSidebar, AppBottomNavigation } from "./ui/app-navigation";
 import {
   GoogleCallback,
@@ -47,6 +48,7 @@ const labelMap: Record<string, string> = {
   training: "Training",
   progress: "Insights",
   learn: "Knowledge",
+  explore: "Explore",
   profile: "Profile",
   settings: "Settings",
   onboarding: "Get started",
@@ -94,6 +96,7 @@ export function FitnessApp({ path }: { path: string }) {
     return <BrandHome />;
   return (
     <div
+      data-mobile-design="v04"
       className={
         path === "training/session"
           ? `app jfs-desktop-v06 page-${section} workout-active`
@@ -287,6 +290,8 @@ export function FitnessApp({ path }: { path: string }) {
                   ) && <MetricDetails date={date} group={path.split("/")[1]} />}
                 </>
               )
+            ) : section === "explore" ? (
+              <MobileExplore />
             ) : section === "learn" || section === "knowledge" ? (
               <Knowledge path={path.replace(/^knowledge/, "learn")} />
             ) : section === "settings" ? (
@@ -302,7 +307,7 @@ export function FitnessApp({ path }: { path: string }) {
           <span>JAMES FITNESS SYSTEM</span>
         </footer>
       </main>
-      <AppBottomNavigation section={section} />
+      <AppBottomNavigation section={section} path={path} />
       {toast && (
         <div className="toast" role="status">
           {toast}
