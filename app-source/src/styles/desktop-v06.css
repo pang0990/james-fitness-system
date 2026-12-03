@@ -125,3 +125,59 @@
  .app.jfs-desktop-v06.workout-active .exercise-focus :focus-visible { outline-color:#c2e3a8; }
  .app.jfs-desktop-v06 .desktop-v06-trends table { width:100%; }
 }
+
+/* RC02 — reference-led Today composition; no shared mobile layout overrides. */
+.desktop-plan-art {display:none;}
+@media (min-width:1024px) {
+  .app.jfs-desktop-v06 .today-v3-grid {
+    display:grid;
+    grid-template-areas:"focus calendar" "metrics calendar" "nutrition wellness";
+    grid-template-columns:minmax(0,1fr) minmax(220px,254px);
+    grid-template-rows:auto auto auto;
+    align-items:stretch;
+  }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus {
+    grid-area:focus;position:relative;isolation:isolate;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:10px 16px;padding:22px 20px;
+  }
+  .app.jfs-desktop-v06 .today-v3-focus > .jfs3-section-heading {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus-content {min-height:0;position:relative;}
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus-content h2 {font-size:22px;line-height:1.3;overflow-wrap:anywhere;}
+  .app.jfs-desktop-v06 .desktop-plan-art {display:block;position:absolute;inset:0 0 0 auto;height:100%;width:auto;max-width:60%;z-index:-1;pointer-events:none;}
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus-action {align-self:center;position:relative;max-width:100%;white-space:normal;}
+  .app.jfs-desktop-v06 .desktop-today-calendar {grid-area:calendar;display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;}
+  .app.jfs-desktop-v06 .desktop-calendar-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .app.jfs-desktop-v06 .desktop-calendar-heading h2 {display:flex;align-items:center;gap:6px;margin:0;font-size:15px;}
+  .app.jfs-desktop-v06 .desktop-calendar-heading a {display:grid;place-items:center;min-width:32px;min-height:32px;border-radius:8px;color:var(--brand);}
+  .app.jfs-desktop-v06 .desktop-calendar-month {font-size:15px;font-weight:650;}
+  .app.jfs-desktop-v06 .desktop-calendar-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-items:center;}
+  .app.jfs-desktop-v06 .desktop-calendar-weekday {font-size:11px;text-align:center;color:var(--muted);}
+  .app.jfs-desktop-v06 .desktop-calendar-day {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:31px;font-size:12px;font-variant-numeric:tabular-nums;border-radius:7px;}
+  .app.jfs-desktop-v06 .desktop-calendar-day.is-current {background:#e1ead7;outline:1px solid #769d60;font-weight:700;color:#355825;}
+  .app.jfs-desktop-v06 .desktop-calendar-day i,.app.jfs-desktop-v06 .desktop-calendar-footer i {display:inline-block;width:5px;height:5px;border-radius:50%;background:#4c7437;}
+  .app.jfs-desktop-v06 .desktop-calendar-footer {display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:10px;margin-top:auto;border-top:1px solid var(--line);font-size:11px;color:var(--muted);}
+  .app.jfs-desktop-v06 .desktop-calendar-footer strong {color:var(--ink);white-space:nowrap;}
+  .app.jfs-desktop-v06 .today-v3-grid > .desktop-v06-metrics {gap:12px;align-items:stretch;}
+  .app.jfs-desktop-v06 .today-v3-grid .desktop-v06-metric {padding:14px;display:flex;flex-direction:column;gap:4px;}
+  .app.jfs-desktop-v06 .desktop-metric-icon {display:inline-grid;place-items:center;flex-shrink:0;width:28px;height:28px;background:#e7efe0;color:#4c7437;border-radius:8px;}
+  .app.jfs-desktop-v06 .desktop-metric-trend {display:block;width:100%;height:30px;margin-top:auto;}
+  .app.jfs-desktop-v06 .today-v3-grid .desktop-v06-metric strong {margin-top:2px;font-size:clamp(20px,1.8vw,28px);}
+  .app.jfs-desktop-v06 .today-v3-grid .desktop-v06-metric-track {margin-top:5px;}
+  .app.jfs-desktop-v06 .today-v3-grid .today-v3-wellness {grid-area:wellness;}
+  .app.jfs-desktop-v06 .today-v3-grid .today-v3-nutrition {grid-area:nutrition;}
+  .app.jfs-desktop-v06 .desktop-chart-empty {display:flex;min-height:145px;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;}
+  .app.jfs-desktop-v06 .desktop-chart-empty .jfs-empty-trend-art {width:72px;height:52px;}
+  .app.jfs-desktop-v06 .today-v3 > .desktop-v06-trends {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .app.jfs-desktop-v06 .today-v3 > .desktop-v06-trends .card {padding:16px;}
+  .app.jfs-desktop-v06 .today-v3 > .desktop-v06-trends .card h2 {margin-top:0;}
+}
+@media (min-width:1024px) and (max-width:1279px) {
+  .app.jfs-desktop-v06 .today-v3-grid {grid-template-columns:minmax(0,1fr) minmax(210px,224px);}
+  .app.jfs-desktop-v06 .today-v3-grid > .desktop-v06-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus {grid-template-columns:minmax(0,1fr);}
+  .app.jfs-desktop-v06 .today-v3 > .desktop-v06-trends {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (min-width:1700px) {
+  .app.jfs-desktop-v06 .today-v3-grid {grid-template-columns:minmax(0,1fr) 300px;}
+}
