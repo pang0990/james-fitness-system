@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Activity, ArrowRight, Dumbbell, Utensils } from "lucide-react";
+import { BrandVisual } from "./ui/brand-visual";
 import { useAuth } from "@/lib/auth-context";
 import { appHref } from "@/lib/supabase-browser";
 
@@ -95,7 +96,7 @@ export function BrandHome() {
         </section>
 
         <section id="method" className="brand-story brand-reveal" aria-labelledby="brand-method-title">
-          <div className="brand-story-image"><img src={mediaPath("studio-athlete.webp")} alt="運動後在自然日光中休息的女性" loading="lazy"/></div>
+          <div className="brand-story-image"><BrandVisual id="VIS-005" alt="JFS 品牌概念：自然光訓練空間" fallback={<img src={mediaPath("studio-athlete.webp")} alt="運動後在自然日光中休息的女性" loading="lazy"/>}/></div>
           <div className="brand-story-copy">
             <h2 id="brand-method-title">Your health, <em>in focus.</em></h2>
             <span className="brand-accent-rule" aria-hidden="true"/>
@@ -108,7 +109,7 @@ export function BrandHome() {
         </section>
 
         <section id="journal" className="brand-story brand-story-features brand-reveal" aria-labelledby="brand-features-title">
-          <div className="brand-story-image"><img src={mediaPath("trail-runner.webp")} alt="在清晨山徑上慢跑的運動者" loading="lazy"/></div>
+          <div className="brand-story-image"><BrandVisual id="VIS-007" alt="JFS 品牌概念：運動與恢復" fallback={<img src={mediaPath("trail-runner.webp")} alt="在清晨山徑上慢跑的運動者" loading="lazy"/>}/></div>
           <div className="brand-story-copy">
             <h2 id="brand-features-title">A clearer way to <em>move forward.</em></h2>
             <div className="brand-feature-list">
