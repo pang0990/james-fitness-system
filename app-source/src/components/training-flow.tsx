@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { TrainingBrandArtwork } from "./ui/brand-artwork";
 import { TrainingOverviewDetails } from "./training-overview";
 import { workoutProgress,remainingWorkingSets } from "@/lib/training-overview";
 import { WorkoutSetEntry } from "./workout-set-entry";
@@ -807,7 +808,8 @@ export function TrainingFlow({
         </>
       ) : (
         <div className="training-home training-v3">
-          <UiSurface className="training-today card" aria-label={current ? "進行中的訓練" : "目前與下一次訓練"}>
+          <UiSurface className="training-today card rc03-training-banner" aria-label={current ? "進行中的訓練" : "目前與下一次訓練"}>
+            <TrainingBrandArtwork/>
             <span className="eyebrow">{current?"RESUME WORKOUT":isRest?"REST DAY":planned.id || state.weeklySchedule!==undefined?"今日排程":"下一個待練日"}</span>
             <p className="muted">{current?.cycleId?state.cycles?.find(c=>c.id===current.cycleId)?.name??"當次訓練計畫":cycle?.name??"建立你的訓練節奏"}{cycle&&!current?` · 第 ${cycle.round??1} 輪`:""}</p>
             {!current&&isRest&&<p>今天排定休息。你仍可自行選擇開始下方待練課表。</p>}
@@ -818,20 +820,6 @@ export function TrainingFlow({
               </div>
               <Link href="/training/plan" className="training-v3-edit" aria-label="編輯課表"><ChevronRight size={17}/></Link>
             </div>
-            {heroExercises.length>0 && <div className="training-v3-exercises">
-              <div className="desktop-v06-only rc03-exercise-head" aria-hidden="true"><span>動作</span><span>計畫組數</span><span>目標次數</span><span/></div>
-              {heroExercises.map((item,index)=><Link href={item.exerciseLibraryId ? `/training/exercises/detail?id=${encodeURIComponent(item.exerciseLibraryId)}` : "/training/plan"} className="training-v3-exercise" key={item.exerciseLibraryId ?? `${item.name}-${index}`} aria-label={item.exerciseLibraryId ? `查看${item.name}動作詳情` : `編輯${item.name}課表`}>
-                <span className="training-v3-exercise-art" aria-hidden="true"><Dumbbell size={20} strokeWidth={1.3}/></span>
-                <span className="training-v3-number">{index+1}</span>
-                <span className="training-v3-exercise-info">
-                  <strong>{item.name}</strong>
-                  <small>{item.sets??"—"} × {item.reps??"未設定"}</small>
-                </span>
-                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.sets??"—"}</span>
-                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.reps??"—"}</span>
-                <ChevronRight size={14} aria-hidden="true"/>
-              </Link>)}
-            </div>}
             {current ? (
               <>
                 <Link className="jfs-nav-link training-v3-start" href="/training/session">繼續訓練 <ArrowRight size={16}/></Link>
@@ -873,7 +861,25 @@ export function TrainingFlow({
               <Link className="jfs-nav-link training-v3-start" href={missingScheduleDay?"/training/calendar":"/training/plan"}>{missingScheduleDay?"重新指定排程訓練日":"建立訓練課表"} <ArrowRight size={16}/></Link>
             )}
           </UiSurface>
+            {heroExercises.length>0 && <UiSurface className="card rc03-training-table" aria-label="今日課表"><div className="card-head"><h2>今日課表</h2><Link href="/training/exercises" className="text-link">動作資料庫 →</Link></div><div className="training-v3-exercises">
+              <div className="desktop-v06-only rc03-exercise-head" aria-hidden="true"><span>動作</span><span>計畫組數</span><span>目標次數</span><span>休息</span><span/></div>
+              {heroExercises.map((item,index)=><Link href={item.exerciseLibraryId ? `/training/exercises/detail?id=${encodeURIComponent(item.exerciseLibraryId)}` : "/training/plan"} className="training-v3-exercise" key={`${item.exerciseLibraryId??item.name}-${index}`} aria-label={item.exerciseLibraryId ? `查看${item.name}動作詳情` : `編輯${item.name}課表`}>
+                <span className="training-v3-exercise-art" aria-hidden="true"><Dumbbell size={20} strokeWidth={1.3}/></span>
+                <span className="training-v3-number">{index+1}</span>
+                <span className="training-v3-exercise-info">
+                  <strong>{item.name}</strong>
+                  <small>{item.sets??"—"} × {item.reps??"未設定"}{item.restSeconds!=null?" · 休息 "+item.restSeconds+" 秒":""}</small>
+                </span>
+                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.sets??"—"}</span>
+                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.reps??"—"}</span>
+                <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.restSeconds==null?"—":item.restSeconds+" 秒"}</span>
+                <ChevronRight size={14} aria-hidden="true"/>
+              </Link>)}
+            </div></UiSurface>}
           <TrainingOverviewDetails date={date} />
+          <section className="card rc03-recent-training" aria-label="最近訓練"><div className="card-head"><h2>最近訓練</h2><Link href="/training/history" className="text-link">全部紀錄 →</Link></div>
+            {state.sessions.filter(s=>s.status==="completed").length?state.sessions.filter(s=>s.status==="completed").slice().sort((a,b)=>(b.workoutDate??b.date).localeCompare(a.workoutDate??a.date)||(b.completedAt??b.createdAt).localeCompare(a.completedAt??a.createdAt)).slice(0,3).map(s=><Link className="rc03-recent-training-row" href={`/training/history/session?id=${encodeURIComponent(s.id)}`} key={s.id}><span><strong>{s.name}</strong><small>{s.workoutDate??s.date}</small></span><strong>{workoutProgress(s).working} 組</strong><ChevronRight size={15} aria-hidden="true"/></Link>):<p className="muted">尚無已完成訓練</p>}
+          </section>
           {(completedToday.length > 0 || !!plannedSecond) && (
             <UiSurface className="card stack training-daily-sessions" aria-label="今天完成的訓練">
               <div className="training-daily-sessions-heading">
