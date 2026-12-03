@@ -109,3 +109,13 @@
 @media (min-width:1700px) {
   .app.jfs-desktop-v06 { --desktop-gutter:40px;--gap:20px; }
 }
+
+@media (min-width:1024px) {
+  .app.jfs-desktop-v06 .desktop-v06-trends { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap); }
+  .app.jfs-desktop-v06 .desktop-v06-trends svg { display:block;width:100%;height:auto; }
+  .app.jfs-desktop-v06 .desktop-v06-trends details { margin-top:8px; }
+  .app.jfs-desktop-v06 .desktop-v06-macro-ring { display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:16px; }
+  .app.jfs-desktop-v06 .desktop-v06-macro-ring h2,.app.jfs-desktop-v06 .desktop-v06-macro-ring small { grid-column:1/-1; }
+  .app.jfs-desktop-v06 .desktop-v06-macro-ring svg { width:100%;height:auto; }
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
