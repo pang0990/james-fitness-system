@@ -48,3 +48,43 @@ test("Explore uses the existing content routes and selects only one mobile tab",
     await expect(dock.locator('[aria-current="page"]')).toHaveCount(1);
   }
 });
+
+test("unified desktop/mobile shares one Today store across breakpoint changes",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/today/");
+  const root=page.locator('.app.jfs-desktop-v06[data-mobile-design="v04"]');
+  await expect(root).toBeVisible();
+  await expect(page.locator(".loading")).toBeHidden();
+  const mobile=page.locator(".mobile-v04-summary");
+  const desktop=page.locator(".desktop-v06-metrics");
+  const mobileWater=mobile.locator(".mobile-v04-metric").filter({hasText:"飲水"}).locator("strong");
+  const desktopWater=desktop.locator(".desktop-v06-metric").filter({hasText:"飲水"}).locator("strong");
+  const dock=page.getByRole("navigation",{name:"手機主導覽"});
+  const sidebar=page.getByRole("navigation",{name:"桌面主導覽"});
+  await expect(mobile).toBeVisible();
+  await expect(desktop).toBeHidden();
+  const previous=Number((await mobileWater.innerText()).replace(/[^0-9]/g,""));
+  const add=page.locator(".today-v3-water-actions button").first();
+  const increment=Number((await add.innerText()).replace(/[^0-9]/g,""));
+  expect(increment).toBeGreaterThan(0);
+  await add.click();
+  const expected=(previous+increment).toLocaleString("en-US")+" ml";
+  await expect(mobileWater).toHaveText(expected);
+  for(const width of [1023,1024,1440,390]){
+    await page.setViewportSize({width,height:844});
+    if(width>=1024){
+      await expect(mobile).toBeHidden();
+      await expect(desktop).toBeVisible();
+      await expect(desktopWater).toHaveText(expected);
+      await expect(dock).toBeHidden();
+      await expect(sidebar).toBeVisible();
+    }else{
+      await expect(mobile).toBeVisible();
+      await expect(desktop).toBeHidden();
+      await expect(mobileWater).toHaveText(expected);
+      await expect(dock).toBeVisible();
+      await expect(sidebar).toBeHidden();
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
+  }
+});
