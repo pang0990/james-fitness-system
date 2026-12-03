@@ -3,6 +3,7 @@
 import { useState,type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight,ChevronRight,Droplet,Dumbbell,HeartPulse,Plus,Utensils } from "lucide-react";
+import { DesktopTrends } from "./ui/desktop-charts";
 import { DesktopMetrics } from "./ui/desktop-metrics";
 import { useStore } from "@/lib/store";
 import { activeCycle } from "@/lib/training-model";
@@ -165,6 +166,7 @@ export function TodayMinimalV3({ date, notify }: Props) {
 
               </div>
 
+      <DesktopTrends state={state} date={date} />
       {quick && (
         <RecoveryQuickLog
           date={quick.date} initialKind={quick.kind}
