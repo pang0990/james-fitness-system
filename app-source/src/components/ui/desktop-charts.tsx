@@ -22,9 +22,9 @@ function DailyBars({ points, start, end, unit, color }: {
     <details><summary>查看每日數值</summary><table><thead><tr><th>日期</th><th>{unit}</th></tr></thead><tbody>{points.map(p=><tr key={p.date}><td>{p.date}</td><td>{p.value}</td></tr>)}</tbody></table></details>
   </>;
 }
-export function DesktopTrends({ state, date, start=addDays(date,-6) }: { state: AppState; date: string; start?: string }) {
+export function DesktopTrends({ state, date, start=addDays(date,-6),responsive=false }: { state: AppState; date: string; start?: string;responsive?:boolean }) {
   const points=(key:string)=>metricPoints(state,key).filter(p=>p.date>=start && p.date<=date && Number.isFinite(p.value));
-  return <section className="desktop-v06-only desktop-v06-trends" aria-label="期間數據圖表">
+  return <section className={(responsive?"rc03-responsive-trends":"desktop-v06-only")+" desktop-v06-trends"} aria-label="期間數據圖表">
     <div className="card"><h2>每日熱量 · kcal</h2><DailyBars points={points("kcal")} start={start} end={date} unit="kcal" color="#efdaaa"/><small>僅顯示已記錄數值，未完整記餐日可能只含部分攝取。</small></div>
     <div className="card"><h2>訓練總重量 · kg</h2><DailyBars points={points("load")} start={start} end={date} unit="kg" color="#b5d8e6"/><small>已完成訓練，排除暖身及遞增組；空白表示無該日紀錄。</small></div>
     <div className="card"><h2>蛋白質 · g</h2><LineChart points={points("p")} unit="g"/><small>已記錄的每日攝取量。</small></div>
