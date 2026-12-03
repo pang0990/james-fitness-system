@@ -807,7 +807,7 @@ export function TrainingFlow({
           )}
         </>
       ) : (
-        <div className="training-home training-v3">
+        <div className={`training-home training-v3${heroExercises.length?"":" rc03-no-plan-exercises"}${cycle?"":" rc03-no-cycle"}`}>
           <UiSurface className="training-today card rc03-training-banner" aria-label={current ? "進行中的訓練" : "目前與下一次訓練"}>
             <TrainingBrandArtwork/>
             <span className="eyebrow">{current?"RESUME WORKOUT":isRest?"REST DAY":planned.id || state.weeklySchedule!==undefined?"今日排程":"下一個待練日"}</span>
