@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, Dumbbell, Home, Utensils, type LucideIcon } from "lucide-react";
+import { Activity, Compass, Dumbbell, Home, Utensils, type LucideIcon } from "lucide-react";
 
 export const primaryNavigation: ReadonlyArray<{
   path: "today" | "nutrition" | "training" | "progress";
@@ -44,20 +44,25 @@ export function AppSidebar({ section }: { section: string }) {
   );
 }
 
-export function AppBottomNavigation({ section }: { section: string }) {
+export function AppBottomNavigation({ section, path = section }: { section: string; path?: string }) {
+  const content = section === "explore" || section === "knowledge" || section === "learn" || path.startsWith("training/exercises") || path.startsWith("nutrition/recipes");
   return (
     <nav className="bottom-nav" aria-label="手機主導覽">
       {primaryNavigation.map(({ path, label, icon: Icon }) => (
         <Link
           key={path}
           href={"/" + path}
-          className={section === path ? "active" : ""}
-          aria-current={section === path ? "page" : undefined}
+          className={!content && section === path ? "active" : ""}
+          aria-current={!content && section === path ? "page" : undefined}
         >
           <Icon size={20} aria-hidden="true" />
           {label}
         </Link>
       ))}
+      <Link href="/explore" className={content ? "active" : ""} aria-current={content ? "page" : undefined}>
+        <Compass size={20} aria-hidden="true" />
+        Explore
+      </Link>
     </nav>
   );
 }
