@@ -17,6 +17,7 @@ export function generateStaticParams() {
     "settings/companion",
     "settings/data-privacy",
     "knowledge",
+    "explore",
     "knowledge/fatigue-central-peripheral",
     "knowledge/exercise-recovery-evidence",
     "knowledge/health-longevity-activity",
