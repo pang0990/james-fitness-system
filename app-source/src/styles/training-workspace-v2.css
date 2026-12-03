@@ -59,3 +59,10 @@
  .app[data-mobile-design="v04"] .training-workspace-v2 .training-week-days a {min-height:76px;padding:6px 1px;}
  .app[data-mobile-design="v04"] .training-workspace-v2 .training-week-days a > span {font-size:10px;}
 }
+
+/* Independent brand visuals: decorative, no baked-in interface text. */
+.brand-entry-visual {min-width:0;display:grid;gap:12px;}
+.brand-entry-art {display:block;width:100%;height:clamp(128px,20vw,250px);object-fit:cover;object-position:center 52%;border-radius:16px;}
+.brand-entry-visual .brand-product-frame {min-width:0;width:100%;}
+.onboarding-wizard .onboarding-entry-art {display:block;width:100%;height:clamp(128px,20vw,220px);object-fit:cover;object-position:center 48%;border-radius:12px;}
+@media(max-width:760px){.brand-entry-art {height:160px;}.onboarding-wizard .onboarding-entry-art {height:126px;}}
