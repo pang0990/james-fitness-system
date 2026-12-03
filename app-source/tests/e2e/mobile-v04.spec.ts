@@ -88,3 +88,29 @@ test("unified desktop/mobile shares one Today store across breakpoint changes",a
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
   }
 });
+
+test("RC02 desktop calendar and brand artwork stay desktop-only",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/today/");
+  await expect(page.locator(".loading")).toBeHidden();
+  const calendar=page.locator(".desktop-today-calendar");
+  const banner=page.locator(".desktop-plan-art");
+  await expect(calendar).toBeVisible();
+  await expect(calendar.locator('[aria-current="date"]')).toHaveCount(1);
+  const days=await calendar.locator(".desktop-calendar-day").count();
+  expect(days).toBeGreaterThanOrEqual(28);
+  expect(days).toBeLessThanOrEqual(31);
+  await expect(calendar.getByRole("link",{name:"查看完整訓練日曆"})).toHaveAttribute("href",/training\/calendar/);
+  await expect(banner).toBeVisible();
+  await expect(page.locator(".today-v3-grid > .desktop-v06-metrics .desktop-v06-metric")).toHaveCount(4);
+  const box=await calendar.boundingBox();
+  const focus=await page.locator(".today-v3-focus").boundingBox();
+  expect(box!.x).toBeGreaterThan(focus!.x);
+  await page.screenshot({path:"test-results/rc02-today-desktop.png",fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  await expect(calendar).toBeHidden();
+  await expect(banner).toBeHidden();
+  await expect(page.locator(".mobile-v04-summary")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(1);
+  await page.screenshot({path:"test-results/rc02-today-mobile.png",fullPage:true});
+});
