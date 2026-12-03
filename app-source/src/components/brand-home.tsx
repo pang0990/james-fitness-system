@@ -75,7 +75,7 @@ export function BrandHome() {
             {error && <p className="brand-auth-error" role="alert">{error}</p>}
           </div>
 
-          <div className="brand-product-frame" id="product" aria-label="James Fitness System 介面預覽">
+          <div className="brand-entry-visual"><img className="brand-entry-art" src={mediaPath("rc03/VIS-009-login.svg")} alt="" width={1280} height={800}/><div className="brand-product-frame" id="product" aria-label="James Fitness System 介面預覽">
             <div className="brand-product-top"><span>JAMES</span><span>Today · Health in focus</span></div>
             <div className="brand-product-content">
               <div className="brand-product-rail" aria-hidden="true">
@@ -92,7 +92,7 @@ export function BrandHome() {
                 </div>
               </div>
             </div>
-          </div>
+          </div></div>
         </section>
 
         <section id="method" className="brand-story brand-reveal" aria-labelledby="brand-method-title">
