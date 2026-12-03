@@ -181,3 +181,31 @@
 @media (min-width:1700px) {
   .app.jfs-desktop-v06 .today-v3-grid {grid-template-columns:minmax(0,1fr) 300px;}
 }
+
+/* Editorial surface — real cover photography remains an approved asset gate. */
+@media(min-width:1024px){
+  .app.jfs-desktop-v06 .cookbook-destination-hero {
+    display:block;min-height:0;padding:24px 0 12px;border:0;border-radius:0;
+    background:transparent;box-shadow:none;color:#153b32;overflow:visible;
+  }
+  .app.jfs-desktop-v06 .cookbook-destination-hero :is(.cookbook-destination-art,.cookbook-destination-kicker,.cookbook-destination-stat) {display:none;}
+  .app.jfs-desktop-v06 .cookbook-destination-hero h1 {font-size:46px;line-height:1.12;letter-spacing:-.035em;color:#153b32;max-width:none;margin:0 0 10px;}
+  .app.jfs-desktop-v06 .cookbook-destination-hero h1 span {display:none;}
+  .app.jfs-desktop-v06 .cookbook-destination-hero p {color:var(--muted);margin:0;max-width:68ch;font-size:14px;}
+  .app.jfs-desktop-v06 .recipe-results-head > span {display:none;}
+  .app.jfs-desktop-v06 .recipe-filter-tabs {display:flex;flex-wrap:wrap;gap:8px;}
+  .app.jfs-desktop-v06 .recipe-filter-tabs button {min-height:40px;border-radius:8px;box-shadow:none;}
+  .app.jfs-desktop-v06 .recipe-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .app.jfs-desktop-v06 .recipe-list .recipe-v5-card {min-width:0;min-height:140px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:none;text-align:left;}
+  .app.jfs-desktop-v06 .recipe-list .recipe-v5-card h2 {font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere;}
+  .app.jfs-desktop-v06 .recipe-list .recipe-v5-card p {margin:0;}
+  .app.jfs-desktop-v06 .knowledge .article-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .app.jfs-desktop-v06 .knowledge .article-list > a {display:flex;align-items:center;min-height:104px;min-width:0;gap:12px;padding:18px;background:white;border:1px solid var(--line);border-radius:12px;text-decoration:none;box-shadow:none;}
+  .app.jfs-desktop-v06 .knowledge .article-list > a > div {flex:1;min-width:0;}
+  .app.jfs-desktop-v06 .knowledge .article-list > a > svg {flex-shrink:0;color:#4c7437;}
+  .app.jfs-desktop-v06 .knowledge .article-list h2 {font-size:18px;line-height:1.4;color:#153b32;overflow-wrap:anywhere;}
+  .app.jfs-desktop-v06 .knowledge .article-body {max-width:740px;margin-inline:auto;line-height:1.8;}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .app.jfs-desktop-v06 .recipe-list {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
