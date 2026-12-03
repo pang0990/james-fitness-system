@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight,Plus,Utensils } from "lucide-react";
+import { DesktopMacroRing } from "./ui/desktop-charts";
 import { DesktopMetrics } from "./ui/desktop-metrics";
 import { useStore } from "@/lib/store";
 import { dayNames,mealTotals,resolveDay,visibleMeals } from "@/lib/domain";
@@ -76,6 +77,7 @@ export function NutritionDashboardV3({
         })}
       </div>
     </div>
+    <DesktopMacroRing p={total.p} c={total.c} f={total.f} />
     <div className="nutrition-v3b-footer">
       <div className="nutrition-v3b-status">
         <Utensils size={15} aria-hidden="true" />
