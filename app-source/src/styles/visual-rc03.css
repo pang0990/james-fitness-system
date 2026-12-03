@@ -144,3 +144,39 @@
   .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-macro-ring {align-content:start;}
   .app.jfs-desktop-v06 .nutrition-v3b .nutrition-v3b-energy {justify-content:flex-start;}
 }
+
+/* RC04 — preserve form/Store handlers; improve visual hierarchy only. */
+.app .rc04-explore-header {padding:8px 0 14px;}
+.app .rc04-explore-header h1 {color:#153b32;letter-spacing:-.035em;margin:0 0 6px;}
+.app .rc04-explore-header p {font-size:14px;color:var(--muted);margin:0;}
+.app .rc04-explore-grid {display:grid;gap:12px;min-width:0;}
+.app .rc04-explore-grid .mobile-explore-entry {display:flex;align-items:center;gap:14px;min-height:92px;min-width:0;text-decoration:none;}
+.app .rc04-explore-icon {display:grid;place-items:center;width:56px;height:56px;flex-shrink:0;background:#e1ead7;color:#4c7437;border-radius:12px;}
+.app .rc04-explore-grid .mobile-explore-entry > div {flex:1;min-width:0;}
+.app .rc04-explore-grid h2 {margin:0 0 4px;font-size:18px;color:#153b32;}
+.app .rc04-explore-grid .mobile-explore-entry > svg {flex-shrink:0;}
+.app .settings-index-group h2 {font-size:14px;color:var(--muted);margin:0 0 8px;}
+.app .settings-index-group .simple-row {display:flex;align-items:center;gap:10px;min-height:48px;font-size:14px;text-decoration:none;}
+.app .settings-index-group .simple-row > span {margin-left:auto;color:var(--muted);}
+.app.workout-active .exercise-focus .workout-set-entry {min-width:0;display:grid;gap:12px;}
+.app.workout-active .exercise-focus .set-inputs {min-width:0;gap:8px;}
+.app.workout-active .exercise-focus .workout-submit {min-height:46px;background:#e1ead7;color:#222d2a;border-color:transparent;font-weight:700;}
+.app.workout-active .exercise-focus .workout-submit:disabled {opacity:.55;}
+.app.workout-active .exercise-focus .session-set {border-color:#89978d;gap:8px;min-width:0;}
+.app.workout-active .exercise-focus .workout-previous-preview {padding:10px;border-radius:8px;background:#39423c;color:#f7faf4;}
+.app.workout-active .exercise-focus .workout-previous-preview .button {min-height:44px;}
+@media(min-width:1024px){
+ .app.jfs-desktop-v06 .rc04-explore-header h1 {font-size:42px;}
+ .app.jfs-desktop-v06 .rc04-explore-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+ .app.jfs-desktop-v06 .rc04-explore-grid .mobile-explore-entry {flex-direction:column;align-items:flex-start;min-height:190px;padding:20px;}
+ .app.jfs-desktop-v06 .rc04-explore-grid .mobile-explore-entry > svg {align-self:flex-end;}
+ .app.jfs-desktop-v06 .settings-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;max-width:none;}
+ .app.jfs-desktop-v06 .settings-index > :first-child,.app.jfs-desktop-v06 .settings-index > .settings-index-footer {grid-column:1/-1;}
+ .app.jfs-desktop-v06.workout-active .exercise-focus {padding:20px;min-width:0;}
+}
+@media(max-width:1023px){
+ .app[data-mobile-design="v04"] .rc04-explore-grid {grid-template-columns:minmax(0,1fr);}
+ .app[data-mobile-design="v04"] .rc04-explore-header h1 {font-size:30px;}
+ .app[data-mobile-design="v04"].workout-active .exercise-focus .workout-submit {width:100%;min-height:48px;}
+ .app[data-mobile-design="v04"].workout-active .exercise-focus :is(input,select,textarea) {min-width:0;}
+}
