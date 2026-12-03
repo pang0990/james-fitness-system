@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, Dumbbell, Home, Utensils, type LucideIcon } from "lucide-react";
+import { Activity, BookOpen, Dumbbell, Home, LibraryBig, Settings, Utensils, type LucideIcon } from "lucide-react";
 
 export const primaryNavigation: ReadonlyArray<{
   path: "today" | "nutrition" | "training" | "progress";
@@ -39,6 +39,16 @@ export function AppSidebar({ section }: { section: string }) {
             <span className="rail-label">{label}</span>
           </Link>
         ))}
+      </nav>
+      <nav className="desktop-v06-only desktop-v06-content-nav" aria-label="桌面內容導覽">
+        {([
+          ["/training/exercises", "動作資料庫", LibraryBig],
+          ["/knowledge", "健身誌", BookOpen],
+          ["/nutrition/recipes", "食譜", Utensils],
+          ["/settings", "設定", Settings],
+        ] as const).map(([href, label, Icon]) => <Link key={href} href={href} className="nav-item">
+          <Icon size={18} aria-hidden="true" /><span className="rail-label">{label}</span>
+        </Link>)}
       </nav>
     </aside>
   );

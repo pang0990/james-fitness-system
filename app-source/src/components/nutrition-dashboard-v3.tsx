@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight,Plus,Utensils } from "lucide-react";
+import { DesktopMacroRing } from "./ui/desktop-charts";
+import { DesktopMetrics } from "./ui/desktop-metrics";
 import { useStore } from "@/lib/store";
 import { dayNames,mealTotals,resolveDay,visibleMeals } from "@/lib/domain";
 import { UiEmptyState } from "./ui/design-system";
@@ -39,6 +41,10 @@ export function NutritionDashboardV3({
       </div>
       <span className="nutrition-v3b-daytype">{dayNames[day.dayType] ?? day.dayType}</span>
     </div>
+    <DesktopMetrics items={[
+      {label:"熱量",value:num(total.kcal),unit:"kcal",amount:total.kcal,target:target?.kcal,icon:Utensils},
+      ...summary.map(({key,label})=>({label,value:num(total[key]),unit:"g",amount:total[key],target:target?.[key],icon:Utensils})),
+    ]} />
     <div className="nutrition-v3b-upper">
       <div className="nutrition-v3b-energy">
         <div className="nutrition-v3b-energy-ring" role="img"
@@ -71,6 +77,7 @@ export function NutritionDashboardV3({
         })}
       </div>
     </div>
+    <DesktopMacroRing p={total.p} c={total.c} f={total.f} />
     <div className="nutrition-v3b-footer">
       <div className="nutrition-v3b-status">
         <Utensils size={15} aria-hidden="true" />

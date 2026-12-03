@@ -1,0 +1,127 @@
+/* Desktop production candidate. Existing mobile and shared tokens remain unchanged. */
+@media (min-width: 1024px) {
+  .app.jfs-desktop-v06 {
+    --canvas: #f4f5f3; --surface: #fff; --ink: #222d2a;
+    --muted: #5c6b62; --line: #e7ebe6; --brand: #4c7437;
+    --radius: 12px; --control-radius: 8px; --gap: 16px;
+    --type-display: var(--type-ui); --desktop-gutter: 32px; --desktop-panel: 20px;
+    background: var(--canvas); color: var(--ink); font-family: var(--type-ui);
+    font-size: 14px; line-height: 1.5;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar {
+    display: flex; flex-direction: column; inset: 0 auto 0 0;
+    width: 218px; height: 100dvh; padding: 28px 16px;
+    border: 0; border-right: 1px solid var(--line); border-radius: 0;
+    background: var(--surface); box-shadow: none; overflow-y: auto;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar .brand {
+    justify-content: flex-start; margin: 0 0 30px; padding: 0 12px;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar .brand-mark { display: none; }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar .brand > div:last-child { display: block; }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar nav { gap: 5px; }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar .nav-item {
+    justify-content: flex-start; min-height: 44px; padding: 10px 12px; border-radius: 8px; gap: 12px;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar .nav-item .rail-label {
+    display: block; position: static; padding: 0; margin: 0; min-width: 0;
+    background: transparent; box-shadow: none; color: inherit;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) > .sidebar .nav-item svg { width:18px; height:18px; stroke-width:1.75; flex-shrink:0; }
+  .app.jfs-desktop-v06:not(.workout-active) > .main {
+    margin: 0 0 0 218px; width: calc(100% - 218px); max-width: 1680px;
+    padding: 0 var(--desktop-gutter) 40px; min-width: 0;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) .topbar {
+    height: 64px; min-height: 64px; padding: 0; margin: 0 0 16px;
+    background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  }
+  .app.jfs-desktop-v06:not(.workout-active) .daily-page,
+  .app.jfs-desktop-v06:not(.workout-active) .today-v3 {
+    width: 100%; max-width: none; margin-inline: auto; gap: var(--gap);
+  }
+  .app.jfs-desktop-v06 .page-foot { max-width: none; }
+  .app.jfs-desktop-v06 :is(.daily-page,.today-v3) h1 { font-size: 28px; line-height: 1.22; font-weight: 730; letter-spacing: -.025em; }
+  .app.jfs-desktop-v06 :is(.card,.jfs3-surface,.nutrition-v3b,.direction-hero,.progress-v3-stats,.progress-v3-photos) {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: none; padding: var(--desktop-panel); min-width: 0;
+  }
+  .app.jfs-desktop-v06 :is(.card,.jfs3-surface,.nutrition-v3b,.direction-hero,.progress-v3-stats) h2 {
+    font-size: 16px; line-height:1.35; font-weight: 680;
+  }
+  .app.jfs-desktop-v06 :is(.button,.jfs-ui-action) { min-height:40px; border-radius:8px; }
+  .app.jfs-desktop-v06 :is(.card-head,.simple-heading,.page-heading) { gap:12px; margin-bottom:12px; }
+  .app.jfs-desktop-v06 :is(.simple-row,.training-v3-exercise,.status-row) { min-height:44px; }
+  .app.jfs-desktop-v06 :is(.card,.daily-page) table { font-size:13px; font-variant-numeric:tabular-nums; }
+  .app.jfs-desktop-v06 :is(.card,.daily-page) th { font-size:12px; }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus {
+    background:#e1ead7; color:var(--ink); min-height:0;
+  }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus-content { min-height:56px; }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-focus .today-v3-focus-action {
+    background:var(--brand);color:var(--on-brand);width:auto;align-self:flex-start;
+  }
+  .app.jfs-desktop-v06 .today-v3-grid {
+    grid-template-areas:"focus focus" "metrics metrics" "nutrition wellness";
+    grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:var(--gap);
+  }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-wellness { grid-template-columns:minmax(0,1fr); gap:var(--gap); }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-nutrition { min-height:0; }
+  .app.jfs-desktop-v06 .today-v3 .today-v3-nutrition-body { grid-template-columns:132px minmax(0,1fr); gap:24px; }
+  .app.jfs-desktop-v06 .today-v3 .workspace-label,
+  .app.jfs-desktop-v06 .nutrition-v3b-eyebrow { display:none; }
+  .app.jfs-desktop-v06 .desktop-v06-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap); grid-area:metrics; }
+  .app.jfs-desktop-v06 .desktop-v06-metric { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:var(--desktop-panel); min-width:0; }
+  .app.jfs-desktop-v06 .desktop-v06-metric-label { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; }
+  .app.jfs-desktop-v06 .desktop-v06-metric-label svg { width:16px;height:16px;stroke-width:1.75; }
+  .app.jfs-desktop-v06 .desktop-v06-metric strong { display:block;font-size:28px;font-weight:730;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:8px; }
+  .app.jfs-desktop-v06 .desktop-v06-metric small { font-size:12px;font-weight:500;color:var(--muted); }
+  .app.jfs-desktop-v06 .desktop-v06-metric-track { display:block;background:var(--line);height:5px;border-radius:5px;margin-top:10px;overflow:hidden; }
+  .app.jfs-desktop-v06 .desktop-v06-metric-track i { display:block;background:#77a95c;height:100%; }
+  .app.jfs-desktop-v06 .journal-columns { grid-template-columns:minmax(0,1.75fr) minmax(220px,1fr); gap:var(--gap); }
+  .app.jfs-desktop-v06 .nutrition-v3b-upper { grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center; }
+  .app.jfs-desktop-v06 .meal-list--b2 { background:white;border:1px solid var(--line);border-radius:12px;padding:var(--desktop-panel); }
+  .app.jfs-desktop-v06 .journal-health { background:white;border:1px solid var(--line);border-radius:12px;padding:var(--desktop-panel); }
+  .app.jfs-desktop-v06 .training-home { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start; }
+  .app.jfs-desktop-v06 .training-home > * { grid-column:1/-1; }
+  .app.jfs-desktop-v06 .training-home > .training-today { background:#e1ead7; grid-column:1/-1; }
+  .app.jfs-desktop-v06 .training-home > .training-plan-summary,
+  .app.jfs-desktop-v06 .training-home > .training-cycle-overview { grid-column:auto; }
+  .app.jfs-desktop-v06 .training-v3-exercise { border:0;border-bottom:1px solid var(--line);border-radius:0; }
+  .app.jfs-desktop-v06.workout-active > .main { max-width:1400px;width:100%;padding:24px var(--desktop-gutter); }
+  .app.jfs-desktop-v06.workout-active .daily-page { max-width:none; }
+  .app.jfs-desktop-v06.workout-active .exercise-focus { background:#292e2b;color:#fff;--ink:#fff;--muted:#d1ddd4;--line:#59665d;--surface:#39423c; }
+  .app.jfs-desktop-v06.workout-active .exercise-focus :is(input,select,textarea) { background:#39423c;color:#fff;border-color:#89978d; }
+  .app.jfs-desktop-v06 .progress-direction { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; }
+  .app.jfs-desktop-v06 .progress-direction > * { grid-column:1/-1; }
+  .app.jfs-desktop-v06 .progress-direction > :is(.progress-v3-photos,.progress-v3-stats,.review-panel,.system-status) { grid-column:auto; }
+  .app.jfs-desktop-v06 .settings-index { max-width:960px; }
+  .app.jfs-desktop-v06 .settings-index-group { background:white;border:1px solid var(--line);border-radius:12px;padding:var(--desktop-panel); }
+  .app.jfs-desktop-v06 .settings-index-group .simple-row { border-bottom:1px solid var(--line); }
+  .app.jfs-desktop-v06 .settings-index-group .simple-row:last-child { border-bottom:0; }
+}
+@media (max-width: 1023px) { .desktop-v06-only { display:none !important; } }
+@media (min-width: 1024px) and (max-width:1350px) {
+  .app.jfs-desktop-v06 { --desktop-gutter:24px;--desktop-panel:16px;--gap:14px; }
+  .app.jfs-desktop-v06 .desktop-v06-metric strong { font-size:25px; }
+  .app.jfs-desktop-v06 .nutrition-v3b-upper { grid-template-columns:1fr; }
+}
+@media (min-width:1700px) {
+  .app.jfs-desktop-v06 { --desktop-gutter:40px;--gap:20px; }
+}
+
+@media (min-width:1024px) {
+  .app.jfs-desktop-v06 .desktop-v06-trends { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap); }
+  .app.jfs-desktop-v06 .desktop-v06-trends svg { display:block;width:100%;height:auto; }
+  .app.jfs-desktop-v06 .desktop-v06-trends details { margin-top:8px; }
+  .app.jfs-desktop-v06 .desktop-v06-macro-ring { display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:16px; }
+  .app.jfs-desktop-v06 .desktop-v06-macro-ring h2,.app.jfs-desktop-v06 .desktop-v06-macro-ring small { grid-column:1/-1; }
+  .app.jfs-desktop-v06 .desktop-v06-macro-ring svg { width:100%;height:auto; }
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(min-width:1024px){
+ .app.jfs-desktop-v06 .desktop-v06-content-nav { margin-top:22px;padding-top:18px;border-top:1px solid var(--line); }
+ .app.jfs-desktop-v06.workout-active .exercise-focus :focus-visible { outline-color:#c2e3a8; }
+ .app.jfs-desktop-v06 .desktop-v06-trends table { width:100%; }
+}
