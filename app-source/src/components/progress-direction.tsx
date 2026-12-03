@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { addDays,round,visibleMeasurements } from "@/lib/domain";
 import { activeCycle,performance } from "@/lib/training-model";
 import { LineChart } from "./trends";
+import { DesktopTrends } from "./ui/desktop-charts";
 import { PageTitle } from "./daily";
 import { UiSurface } from "./ui/design-system";
 import { SegmentedControl } from "./ui/controls";
@@ -139,6 +140,7 @@ export function ProgressDirection({ date }: { date: string }) {
             ? Math.round(stepsInRange.reduce((sum, row) => sum + row.steps, 0) / stepsInRange.length).toLocaleString("en-US")
             : "—"}</strong></div>
       </UiSurface>
+      <DesktopTrends state={state} date={date} start={start} />
       <WeeklySummary date={date} />
       <ActivityTrend date={date} />
       <UiSurface className="review-panel" aria-label="進度檢視">
