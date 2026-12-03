@@ -3,6 +3,7 @@
 import { useState,type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight,ChevronRight,Droplet,Dumbbell,HeartPulse,Plus,Utensils } from "lucide-react";
+import { DesktopMetrics } from "./ui/desktop-metrics";
 import { useStore } from "@/lib/store";
 import { activeCycle } from "@/lib/training-model";
 import { todayFocus } from "@/lib/today-focus";
@@ -86,6 +87,13 @@ export function TodayMinimalV3({ date, notify }: Props) {
             {focus.action}<ArrowRight size={19} aria-hidden="true"/>
           </UiActionLink>
         </UiSurface>
+
+        <DesktopMetrics items={[
+          {label:"熱量",value:fmt(nutrition.kcal),unit:"kcal",amount:nutrition.kcal,target:target?.kcal,icon:Utensils},
+          {label:"蛋白質",value:round(nutrition.p),unit:"g",amount:nutrition.p,target:target?.p,icon:Utensils},
+          {label:"飲水",value:fmt(hydration),unit:"ml",amount:hydration,target:hydrationTarget,icon:Droplet},
+          {label:"已完成訓練",value:state.sessions.filter(s=>s.status==="completed" && (s.workoutDate ?? s.date)===date).length,unit:"場",icon:Dumbbell},
+        ]} />
 
         <UiSurface className="today-v3-nutrition jfs3-surface" aria-labelledby="today-v3-nutrition-title">
           <div className="jfs3-section-heading">
