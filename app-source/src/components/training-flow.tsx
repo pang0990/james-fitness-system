@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { TrainingBrandArtwork } from "./ui/brand-artwork";
 import { TrainingOverviewDetails } from "./training-overview";
-import { workoutProgress,remainingWorkingSets } from "@/lib/training-overview";
+import { workoutProgress,remainingWorkingSets,trainingWeek } from "@/lib/training-overview";
 import { WorkoutSetEntry } from "./workout-set-entry";
 import { TrainingPlan } from "./training-plan";
 import {
@@ -425,7 +425,7 @@ export function TrainingFlow({
       </div>
     );
   return (
-    <div className={`daily-page ${workout ? "workout-page training-v3" : ""}`}>
+    <div className={`daily-page ${workout ? "workout-page training-v3" : "training-workspace-v2"}`}>
       <PageTitle title={workout ? (review ? "結束前確認" : current.name) : "訓練首頁"} eyebrow={workout ? (review ? "FINISH REVIEW" : "ACTIVE WORKOUT") : "TRAINING"}>
         {workout ? (
           <Link href="/training" className="text-link">
@@ -808,6 +808,12 @@ export function TrainingFlow({
         </>
       ) : (
         <div className={`training-home training-v3${heroExercises.length?"":" rc03-no-plan-exercises"}${cycle?"":" rc03-no-cycle"}`}>
+          <section className="training-v2-metrics" aria-label="本週訓練摘要">
+            <div className="card"><small>本週完成</small><strong>{trainingWeek(state,date).reduce((n,d)=>n+d.done,0)} <small>場</small></strong></div>
+            <div className="card"><small>今日計畫工作組</small><strong>{current||day?heroExercises.reduce((n,e)=>n+(e.sets??0),0):"—"} <small>組</small></strong></div>
+            <div className="card"><small>本輪待練日</small><strong>{cycle?pendingIds(state,cycle).length:"—"} <small>天</small></strong></div>
+            <div className="card"><small>今日完成</small><strong>{completedToday.length} <small>場</small></strong></div>
+          </section>
           <UiSurface className="training-today card rc03-training-banner" aria-label={current ? "進行中的訓練" : "目前與下一次訓練"}>
             <TrainingBrandArtwork/>
             <span className="eyebrow">{current?"RESUME WORKOUT":isRest?"REST DAY":planned.id || state.weeklySchedule!==undefined?"今日排程":"下一個待練日"}</span>
@@ -861,7 +867,7 @@ export function TrainingFlow({
               <Link className="jfs-nav-link training-v3-start" href={missingScheduleDay?"/training/calendar":"/training/plan"}>{missingScheduleDay?"重新指定排程訓練日":"建立訓練課表"} <ArrowRight size={16}/></Link>
             )}
           </UiSurface>
-            {heroExercises.length>0 && <UiSurface className="card rc03-training-table" aria-label="今日課表"><div className="card-head"><h2>今日課表</h2><Link href="/training/exercises" className="text-link">動作資料庫 →</Link></div><div className="training-v3-exercises">
+            {<UiSurface className="card rc03-training-table" aria-label="今日課表"><div className="card-head"><h2>今日課表</h2><Link href="/training/exercises" className="text-link">動作資料庫 →</Link></div>{heroExercises.length===0?<div className="training-v2-empty"><Dumbbell size={30} aria-hidden="true"/><h3>尚無今日動作</h3><p className="muted">建立課表或調整排程後，即可在此查看訓練內容。</p><Link href="/training/plan" className="button secondary">前往課表管理</Link></div>:<div className="training-v3-exercises">
               <div className="desktop-v06-only rc03-exercise-head" aria-hidden="true"><span>動作</span><span>計畫組數</span><span>目標次數</span><span>休息</span><span/></div>
               {heroExercises.map((item,index)=><Link href={item.exerciseLibraryId ? `/training/exercises/detail?id=${encodeURIComponent(item.exerciseLibraryId)}` : "/training/plan"} className="training-v3-exercise" key={`${item.exerciseLibraryId??item.name}-${index}`} aria-label={item.exerciseLibraryId ? `查看${item.name}動作詳情` : `編輯${item.name}課表`}>
                 <span className="training-v3-exercise-art" aria-hidden="true"><Dumbbell size={20} strokeWidth={1.3}/></span>
@@ -875,7 +881,7 @@ export function TrainingFlow({
                 <span className="desktop-v06-only rc03-exercise-number" aria-hidden="true">{item.restSeconds==null?"—":item.restSeconds+" 秒"}</span>
                 <ChevronRight size={14} aria-hidden="true"/>
               </Link>)}
-            </div></UiSurface>}
+            </div>}</UiSurface>}
           <TrainingOverviewDetails date={date} />
           <section className="card rc03-recent-training" aria-label="最近訓練"><div className="card-head"><h2>最近訓練</h2><Link href="/training/history" className="text-link">全部紀錄 →</Link></div>
             {state.sessions.filter(s=>s.status==="completed").length?state.sessions.filter(s=>s.status==="completed").slice().sort((a,b)=>(b.workoutDate??b.date).localeCompare(a.workoutDate??a.date)||(b.completedAt??b.createdAt).localeCompare(a.completedAt??a.createdAt)).slice(0,3).map(s=><Link className="rc03-recent-training-row" href={`/training/history/session?id=${encodeURIComponent(s.id)}`} key={s.id}><span><strong>{s.name}</strong><small>{s.workoutDate??s.date}</small></span><strong>{workoutProgress(s).working} 組</strong><ChevronRight size={15} aria-hidden="true"/></Link>):<p className="muted">尚無已完成訓練</p>}
@@ -911,7 +917,7 @@ export function TrainingFlow({
             <span><small>目前課表</small><strong>{cycle.name}</strong><small>{cycle.days.length} 個訓練日 · 本輪尚有 {pendingIds(state,cycle).length} 天</small></span>
             <ChevronRight size={19}/>
           </Link>}
-          {cycle && (
+          {cycle ? (
             <section className="card training-cycle-overview" aria-label="本輪訓練進度">
               <div className="card-head">
                 <h2>本輪訓練進度</h2>
@@ -944,7 +950,7 @@ export function TrainingFlow({
                 <Link href="/progress/weekly">週期檢視 <ChevronRight size={17}/></Link>
               </div>
             </section>
-          )}
+          ):<section className="card training-cycle-overview" aria-label="訓練週期"><div className="card-head"><h2>訓練週期</h2></div><div className="training-v2-empty"><p className="muted">尚未設定 Cycle 與肌群組數目標。</p><Link className="text-link" href="/training/plan">建立訓練週期 →</Link></div></section>}
           <details className="training-home-tools">
             <summary>其他訓練工具</summary>
             <div className="training-home-links">
