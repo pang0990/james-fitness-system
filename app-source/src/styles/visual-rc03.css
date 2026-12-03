@@ -130,3 +130,17 @@
 @media(max-width:1023px){
  .app[data-mobile-design="v04"] .training-home > .rc03-training-banner {background:#e1ead7;}
 }
+
+/* RC03.1 actual CI screenshot repair: remove inherited named grid areas
+   from nested metrics and collapse slots that have no user data. */
+@media(min-width:1024px) {
+  .app.jfs-desktop-v06 .rc03-insight-metrics .desktop-v06-metrics {grid-area:auto;grid-column:1/-1;width:100%;min-width:0;}
+  .app.jfs-desktop-v06 .rc03-insight-metrics > small {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .direction-hero.direction-hero-empty .chart-empty {min-height:84px;height:auto;padding:22px 12px;}
+  .app.jfs-desktop-v06 .direction-hero.direction-hero-empty {min-height:0;}
+  .app.jfs-desktop-v06 .training-home.rc03-no-plan-exercises > .training-week {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .training-home.rc03-no-cycle > .rc03-recent-training {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metrics {grid-area:auto;grid-column:1/-1;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-macro-ring {align-content:start;}
+  .app.jfs-desktop-v06 .nutrition-v3b .nutrition-v3b-energy {justify-content:flex-start;}
+}
