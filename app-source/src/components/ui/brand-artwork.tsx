@@ -1,3 +1,4 @@
+import { brandVisualPath } from "./brand-visual";
 /** Original lightweight decorative vector assets; no external image requests. */
 export function PlanArtwork(){
   return <svg className="desktop-plan-art" viewBox="0 0 340 190" aria-hidden="true" focusable="false">
@@ -19,4 +20,4 @@ export function EmptyTrendArtwork(){
 }
 
 /** Decorative training brand geometry — never an exercise demonstration. */
-export function TrainingBrandArtwork(){return <svg className="rc03-brand-banner" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M360 0H214L92 180H360Z" fill="#c8dbba" opacity=".65"/><path d="M360 0H303L174 180H258Z" fill="#a7c695" opacity=".55"/><path d="M360 28Q203 28 269 180M360 52Q245 54 291 180" stroke="#fff" strokeWidth="1.6" fill="none" opacity=".65"/><circle cx="290" cy="52" r="25" fill="none" stroke="#f7faf4" strokeWidth="2" opacity=".65"/></svg>;}
+export function TrainingBrandArtwork(){const desktop=brandVisualPath("VIS-016"),mobile=brandVisualPath("VIS-017");return <>{desktop&&mobile?<picture className="rc03-brand-banner rc03-photo-banner" aria-hidden="true"><source media="(max-width:1023px)" srcSet={mobile}/><img src={desktop} alt="" decoding="async"/></picture>:<svg className="rc03-brand-banner" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M360 0H214L92 180H360Z" fill="#c8dbba" opacity=".65"/><path d="M360 0H303L174 180H258Z" fill="#a7c695" opacity=".55"/><path d="M360 28Q203 28 269 180M360 52Q245 54 291 180" stroke="#fff" strokeWidth="1.6" fill="none" opacity=".65"/><circle cx="290" cy="52" r="25" fill="none" stroke="#f7faf4" strokeWidth="2" opacity=".65"/></svg>}</>;}
