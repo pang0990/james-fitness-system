@@ -23,6 +23,10 @@ for (const width of [320,360,390,430,768,1024,1440]) {
         await expect(dock).toBeHidden();
         expect(await root.evaluate(el=>getComputedStyle(el).getPropertyValue("--mobile-gutter").trim())).toBe("");
       }
+      if(route==="today") {
+        const summary=page.getByRole("region",{name:"今日數據摘要",includeHidden:true});
+        if(mobile) await expect(summary).toBeVisible(); else await expect(summary).toBeHidden();
+      }
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),route+" at "+width).toBeLessThanOrEqual(1);
       if(width===390 || width===1440) await page.screenshot({path:`test-results/mobile-v04-${route}-${width}.png`,fullPage:true});
     }
