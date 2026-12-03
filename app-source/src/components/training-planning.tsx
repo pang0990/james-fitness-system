@@ -207,7 +207,7 @@ export function MuscleProgress({ cycle }: { cycle: Cycle }) {
           .slice()
           .sort((a, b) => Number(b.priority) - Number(a.priority))
           .map((m) => (
-            <div className="muscle-row" key={m.muscle}>
+            <div className="muscle-row rc03-muscle-progress" key={m.muscle}>
               <span>
                 {m.muscle}
                 {m.priority ? " · Priority" : ""}
@@ -216,6 +216,7 @@ export function MuscleProgress({ cycle }: { cycle: Cycle }) {
                   {m.allocation.map((i) => i + 1).join(", ") || "未分配"}
                 </small>
               </span>
+              <div className="rc03-muscle-track" role={m.target>0?"progressbar":"img"} aria-label={m.muscle+" 工作組"} aria-valuemin={m.target>0?0:undefined} aria-valuemax={m.target>0?m.target:undefined} aria-valuenow={m.target>0?Math.min(m.target,Math.max(0,muscleCompleted(state,cycle,m.muscle))):undefined} aria-valuetext={muscleCompleted(state,cycle,m.muscle)+" / "+m.target}><i style={{width:(m.target>0?Math.max(0,Math.min(100,muscleCompleted(state,cycle,m.muscle)/m.target*100)):0)+"%"}}/></div>
               <strong>
                 {muscleCompleted(state, cycle, m.muscle)} / {m.target}
               </strong>
