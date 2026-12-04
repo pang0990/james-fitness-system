@@ -1,4 +1,5 @@
 import "@/styles/index.css";
+import "@/styles/mobile-v04.css";
 import type { Metadata, Viewport } from "next";
 import { StoreProvider } from "@/lib/store";
 import { AuthProvider } from "@/lib/auth-context";

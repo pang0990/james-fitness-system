@@ -1,0 +1,188 @@
+/* RC03 — reference-led workspace layout. Shared data and controls remain unchanged. */
+.app.jfs-desktop-v06[data-mobile-design="v04"] {
+  --rc03-p:#77a95c;--rc03-c:#8bbfd3;--rc03-f:#d5b47c;
+}
+.app .rc03-nutrition-side,.app .journal-nutrition {display:grid;gap:var(--gap,10px);min-width:0;align-content:start;}
+.app .rc03-nutrition-week {min-width:0;display:grid;gap:10px;}
+.app .rc03-nutrition-week h2,.app .rc03-recent-training h2 {margin:0;font-size:16px;}
+.app .rc03-macro-legend {display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);}
+.app .rc03-macro-legend span {display:flex;align-items:center;gap:4px;}
+.app .rc03-macro-legend i {width:8px;height:8px;border-radius:2px;display:inline-block;}
+.app .macro-p {background:var(--rc03-p,#77a95c);}
+.app .macro-c {background:var(--rc03-c,#8bbfd3);}
+.app .macro-f {background:var(--rc03-f,#d5b47c);}
+.app .rc03-week-bars {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding-top:8px;}
+.app .rc03-week-col {display:grid;gap:5px;min-width:0;text-align:center;}
+.app .rc03-week-column {height:126px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 30px,var(--line) 30px 31px);}
+.app .rc03-week-stack {display:flex;flex-direction:column-reverse;width:65%;max-width:34px;border-radius:4px 4px 0 0;overflow:hidden;}
+.app .rc03-week-stack i {display:block;min-height:0;}
+.app .rc03-week-col small {font-size:10px;white-space:nowrap;color:var(--muted);}
+.app .rc03-nutrition-week > small,.app .rc03-insight-metrics > small {font-size:11px;color:var(--muted);line-height:1.5;}
+.app .rc03-nutrition-week table {width:100%;font-size:11px;table-layout:fixed;}
+.app .rc03-nutrition-week th,.app .rc03-nutrition-week td {padding:5px 2px;overflow-wrap:anywhere;}
+.app .rc03-empty {min-height:120px;display:grid;justify-items:center;align-content:center;gap:6px;color:var(--muted);}
+.app .rc03-empty svg {width:72px;height:52px;}
+.app .rc03-empty p {margin:0;font-size:13px;}
+.app .rc03-nutrition-actions {display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.app .rc03-nutrition-actions .jfs-ui-action {min-height:44px;}
+.app .rc03-nutrition-actions .text-link {min-height:44px;display:inline-flex;align-items:center;gap:6px;}
+.app .rc03-macro-c :is(.jfs-ui-progress > span,.jfs-progress-fill) {background:var(--rc03-c);}
+.app .rc03-macro-f :is(.jfs-ui-progress-fill,.jfs-progress-fill) {background:var(--rc03-f);}
+.app .rc03-insight-metrics {display:grid;gap:8px;min-width:0;}
+.app .rc03-responsive-trends {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap,10px);min-width:0;}
+.app .rc03-responsive-trends > .card {min-width:0;display:grid;gap:8px;align-content:start;}
+.app .rc03-responsive-trends > .card h2 {margin:0;}
+.app .rc03-responsive-trends svg {display:block;width:100%;height:auto;}
+.app .rc03-responsive-trends .jfs-empty-trend-art {width:72px;height:52px;}
+.app .rc03-responsive-trends .desktop-chart-empty {min-height:125px;display:grid;place-content:center;justify-items:center;gap:6px;}
+.app .rc03-responsive-trends details table {width:100%;table-layout:fixed;font-size:12px;}
+.app .rc03-responsive-trends :is(td,th) {overflow-wrap:anywhere;}
+.app .rc03-training-banner {position:relative;isolation:isolate;overflow:hidden;background:#e1ead7;color:#222d2a;}
+.app .rc03-training-banner .rc03-brand-banner {position:absolute;z-index:-1;inset:0 0 0 auto;width:54%;height:100%;pointer-events:none;}
+.app .rc03-training-banner .muted {color:#5c6b62;}
+.app .rc03-training-banner .training-v3-heading h2 {font-size:22px;line-height:1.3;}
+.app .rc03-training-table {min-width:0;display:grid;gap:8px;}
+.app .rc03-training-table .training-v3-exercise-art {background:#eef2ea;color:#4c7437;}
+.app .rc03-recent-training {display:grid;gap:10px;min-width:0;}
+.app .rc03-recent-training-row {display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);padding:9px 0;}
+.app .rc03-recent-training-row > span:first-child {flex:1;min-width:0;display:grid;gap:2px;}
+.app .rc03-recent-training-row small {font-size:11px;color:var(--muted);}
+.app .rc03-recent-training-row strong {overflow-wrap:anywhere;font-size:13px;}
+.app .rc03-muscle-progress {display:grid;grid-template-columns:minmax(84px,1fr) minmax(65px,2fr) auto;gap:8px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line);}
+.app .rc03-muscle-progress > span:first-child {min-width:0;overflow-wrap:anywhere;}
+.app .rc03-muscle-progress .rc03-muscle-track {height:7px;border-radius:8px;background:var(--line);overflow:hidden;}
+.app .rc03-muscle-progress .rc03-muscle-track i {display:block;height:100%;background:#8fb67d;}
+.app .rc03-muscle-progress strong {font-size:12px;white-space:nowrap;}
+@media(min-width:1024px) {
+  .app.jfs-desktop-v06 .daily-page > .journal-columns {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);grid-template-areas:"summary summary" "meals health" "meals week";align-items:start;gap:var(--gap);}
+  .app.jfs-desktop-v06 .daily-page > .journal-columns > .journal-nutrition,.app.jfs-desktop-v06 .daily-page > .journal-columns > .rc03-nutrition-side {display:contents;}
+  .app.jfs-desktop-v06 .daily-page > .journal-columns .nutrition-v3b {grid-area:summary;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,1fr);gap:16px;align-items:start;}
+  .app.jfs-desktop-v06 .nutrition-v3b > :is(.nutrition-v3b-topline,.desktop-v06-metrics,.nutrition-v3b-footer,.jfs-ui-empty) {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metrics {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metric {padding:12px;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metric strong {font-size:25px;}
+  .app.jfs-desktop-v06 .nutrition-v3b .nutrition-v3b-upper {grid-column:1;grid-template-columns:minmax(0,1fr);gap:14px;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-macro-ring {grid-column:2;grid-template-columns:minmax(0,130px) minmax(0,1fr);border-top:0;border-left:1px solid var(--line);padding:12px 0 12px 14px;align-self:stretch;}
+  .app.jfs-desktop-v06 .daily-page > .journal-columns .meal-list--b2 {grid-area:meals;align-self:stretch;}
+  .app.jfs-desktop-v06 .daily-page > .journal-columns .journal-health {grid-area:health;}
+  .app.jfs-desktop-v06 .daily-page > .journal-columns .rc03-nutrition-week {grid-area:week;}
+  .app.jfs-desktop-v06 .training-home {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(235px,1fr);gap:var(--gap);align-items:start;}
+  .app.jfs-desktop-v06 .training-home > * {grid-column:1/-1;min-width:0;}
+  .app.jfs-desktop-v06 .training-home > .rc03-training-banner {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:20px;}
+  .app.jfs-desktop-v06 .rc03-training-banner > :is(.eyebrow,.muted,p,.training-resume-progress,.training-other-actions) {grid-column:1/-1;margin:0;}
+  .app.jfs-desktop-v06 .rc03-training-banner .training-v3-heading {grid-column:1;}
+  .app.jfs-desktop-v06 .rc03-training-banner .training-v3-start {grid-column:2;width:auto;min-width:112px;align-self:center;}
+  .app.jfs-desktop-v06 .training-home > .rc03-training-table {grid-column:1;}
+  .app.jfs-desktop-v06 .training-home > .training-week {grid-column:2;}
+  .app.jfs-desktop-v06 .training-home > .training-cycle-overview {grid-column:1;}
+  .app.jfs-desktop-v06 .training-home > .rc03-recent-training {grid-column:2;}
+  .app.jfs-desktop-v06 .training-home > .training-plan-summary {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .training-home .training-v3-exercise {display:grid;grid-template-columns:34px 22px minmax(0,1fr) 72px 80px 76px 16px;align-items:center;gap:8px;padding:9px 4px;}
+  .app.jfs-desktop-v06 .training-home .rc03-exercise-head {display:grid;grid-template-columns:minmax(0,1fr) 72px 80px 76px 16px;gap:8px;padding:8px 4px;background:#f4f5f3;font-size:11px;color:var(--muted);text-align:center;}
+  .app.jfs-desktop-v06 .training-home .rc03-exercise-head > span:first-child {text-align:left;}
+  .app.jfs-desktop-v06 .training-home .rc03-exercise-number {display:block;text-align:center;font-size:12px;white-space:nowrap;}
+  .app.jfs-desktop-v06 .training-home .training-v3-exercise-info {min-width:0;}
+  .app.jfs-desktop-v06 .training-home .training-v3-exercise-info small {display:none;}
+  .app.jfs-desktop-v06 .training-home .training-week-days {grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+  .app.jfs-desktop-v06 .training-home .training-week-days a {min-width:0;padding:6px 2px;overflow-wrap:anywhere;text-align:center;}
+  .app.jfs-desktop-v06 .progress-direction > .rc03-insight-metrics {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .rc03-insight-metrics .desktop-v06-metrics {grid-template-columns:repeat(4,minmax(0,1fr));}
+  .app.jfs-desktop-v06 .progress-direction > .rc03-responsive-trends {grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;}
+  .app.jfs-desktop-v06 .progress-direction .direction-hero {padding:24px;}
+  .app.jfs-desktop-v06 .progress-direction .direction-hero .line-chart {max-width:none;}
+  .app.jfs-desktop-v06 .progress-direction .direction-hero .line-chart svg {max-height:280px;}
+  .app.jfs-desktop-v06 .progress-direction > :is(.weekly-summary,.activity-trend,.weekly-quick,.training-evidence) {grid-column:1/-1;}
+}
+@media(min-width:1024px) and (max-width:1279px) {
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-macro-ring {grid-template-columns:minmax(0,1fr);}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-macro-ring svg {max-width:120px;}
+  .app.jfs-desktop-v06 .training-home .training-v3-exercise {grid-template-columns:26px 16px minmax(0,1fr) 48px 56px 56px 14px;gap:4px;}
+  .app.jfs-desktop-v06 .training-home .rc03-exercise-head {grid-template-columns:minmax(0,1fr) 48px 56px 56px 14px;gap:4px;}
+  .app.jfs-desktop-v06 .progress-direction > .rc03-responsive-trends {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .app.jfs-desktop-v06 .rc03-insight-metrics .desktop-v06-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:1023px) {
+  .app[data-mobile-design="v04"] .nutrition-v3b .desktop-v06-macro-ring {display:none!important;}
+  .app[data-mobile-design="v04"] .rc03-insight-metrics .mobile-v04-summary {grid-area:auto;}
+  .app[data-mobile-design="v04"] .rc03-training-banner .rc03-brand-banner {width:62%;opacity:.75;}
+  .app[data-mobile-design="v04"] .rc03-training-table .training-v3-exercise {min-height:52px;}
+  .app[data-mobile-design="v04"] .rc03-training-table .training-v3-exercise .rc03-exercise-number {display:none!important;}
+  .app[data-mobile-design="v04"] .rc03-training-banner .training-v3-heading h2 {font-size:20px;}
+  .app[data-mobile-design="v04"] .rc03-responsive-trends {margin:0;}
+  .app[data-mobile-design="v04"] .rc03-recent-training-row {min-height:44px;}
+}
+
+/* Give named desktop panels stable positions rather than implicit placement. */
+@media(min-width:1024px){
+ .app.jfs-desktop-v06 .training-home > .rc03-training-banner {grid-row:1; background:#e1ead7;}
+ .app.jfs-desktop-v06 .training-home > .rc03-training-table {grid-row:2;}
+ .app.jfs-desktop-v06 .training-home > .training-week {grid-row:2;}
+ .app.jfs-desktop-v06 .training-home > .training-cycle-overview {grid-row:3;}
+ .app.jfs-desktop-v06 .training-home > .rc03-recent-training {grid-row:3;}
+ .app.jfs-desktop-v06 .training-home > .training-cycle-overview .rc03-muscle-progress {display:grid;}
+ .app.jfs-desktop-v06 .progress-direction > .rc03-insight-muscles {grid-column:1/-1;}
+}
+.app[data-mobile-design="v04"] .rc03-insight-muscles .rc03-muscle-progress {display:grid;}
+.app .progress-v3-photo-empty .jfs-empty-trend-art {width:72px;height:52px;}
+.app .rc03-macro-c .jfs-ui-progress > span {background:var(--rc03-c);}
+.app .rc03-macro-f .jfs-ui-progress > span {background:var(--rc03-f);}
+@media(max-width:1023px){
+ .app[data-mobile-design="v04"] .training-home > .rc03-training-banner {background:#e1ead7;}
+}
+
+/* RC03.1 actual CI screenshot repair: remove inherited named grid areas
+   from nested metrics and collapse slots that have no user data. */
+@media(min-width:1024px) {
+  .app.jfs-desktop-v06 .rc03-insight-metrics .desktop-v06-metrics {grid-area:auto;grid-column:1/-1;width:100%;min-width:0;}
+  .app.jfs-desktop-v06 .rc03-insight-metrics > small {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .direction-hero.direction-hero-empty .chart-empty {min-height:84px;height:auto;padding:22px 12px;}
+  .app.jfs-desktop-v06 .direction-hero.direction-hero-empty {min-height:0;}
+  .app.jfs-desktop-v06 .training-home.rc03-no-plan-exercises > .training-week {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .training-home.rc03-no-cycle > .rc03-recent-training {grid-column:1/-1;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-metrics {grid-area:auto;grid-column:1/-1;}
+  .app.jfs-desktop-v06 .nutrition-v3b .desktop-v06-macro-ring {align-content:start;}
+  .app.jfs-desktop-v06 .nutrition-v3b .nutrition-v3b-energy {justify-content:flex-start;}
+}
+
+/* RC04 — preserve form/Store handlers; improve visual hierarchy only. */
+.app .rc04-explore-header {padding:8px 0 14px;}
+.app .rc04-explore-header h1 {color:#153b32;letter-spacing:-.035em;margin:0 0 6px;}
+.app .rc04-explore-header p {font-size:14px;color:var(--muted);margin:0;}
+.app .rc04-explore-grid {display:grid;gap:12px;min-width:0;}
+.app .rc04-explore-grid .mobile-explore-entry {display:flex;align-items:center;gap:14px;min-height:92px;min-width:0;text-decoration:none;}
+.app .rc04-explore-icon {display:grid;place-items:center;width:56px;height:56px;flex-shrink:0;background:#e1ead7;color:#4c7437;border-radius:12px;}
+.app .rc04-explore-grid .mobile-explore-entry > div {flex:1;min-width:0;}
+.app .rc04-explore-grid h2 {margin:0 0 4px;font-size:18px;color:#153b32;}
+.app .rc04-explore-grid .mobile-explore-entry > svg {flex-shrink:0;}
+.app .settings-index-group h2 {font-size:14px;color:var(--muted);margin:0 0 8px;}
+.app .settings-index-group .simple-row {display:flex;align-items:center;gap:10px;min-height:48px;font-size:14px;text-decoration:none;}
+.app .settings-index-group .simple-row > span {margin-left:auto;color:var(--muted);}
+.app.workout-active .exercise-focus .workout-set-entry {min-width:0;display:grid;gap:12px;}
+.app.workout-active .exercise-focus .set-inputs {min-width:0;gap:8px;}
+.app.workout-active .exercise-focus .workout-submit {min-height:46px;background:#e1ead7;color:#222d2a;border-color:transparent;font-weight:700;}
+.app.workout-active .exercise-focus .workout-submit:disabled {opacity:.55;}
+.app.workout-active .exercise-focus .session-set {border-color:#89978d;gap:8px;min-width:0;}
+.app.workout-active .exercise-focus .workout-previous-preview {padding:10px;border-radius:8px;background:#39423c;color:#f7faf4;}
+.app.workout-active .exercise-focus .workout-previous-preview .button {min-height:44px;}
+@media(min-width:1024px){
+ .app.jfs-desktop-v06 .rc04-explore-header h1 {font-size:42px;}
+ .app.jfs-desktop-v06 .rc04-explore-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+ .app.jfs-desktop-v06 .rc04-explore-grid .mobile-explore-entry {flex-direction:column;align-items:flex-start;min-height:190px;padding:20px;}
+ .app.jfs-desktop-v06 .rc04-explore-grid .mobile-explore-entry > svg {align-self:flex-end;}
+ .app.jfs-desktop-v06 .settings-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;max-width:none;}
+ .app.jfs-desktop-v06 .settings-index > :first-child,.app.jfs-desktop-v06 .settings-index > .settings-index-footer {grid-column:1/-1;}
+ .app.jfs-desktop-v06.workout-active .exercise-focus {padding:20px;min-width:0;}
+}
+@media(max-width:1023px){
+ .app[data-mobile-design="v04"] .rc04-explore-grid {grid-template-columns:minmax(0,1fr);}
+ .app[data-mobile-design="v04"] .rc04-explore-header h1 {font-size:30px;}
+ .app[data-mobile-design="v04"].workout-active .exercise-focus .workout-submit {width:100%;min-height:48px;}
+ .app[data-mobile-design="v04"].workout-active .exercise-focus :is(input,select,textarea) {min-width:0;}
+}
+
+.app .rc03-photo-banner img {width:100%;height:100%;object-fit:cover;object-position:right;}
+.app .rc03-photo-banner {opacity:.28;mask-image:linear-gradient(to right,transparent,#000 35%);}
+.app .rc03-empty .rc03-empty-image {width:104px;height:82px;object-fit:contain;}
+.app .rc04-explore-image {width:68px;height:68px;object-fit:cover;border-radius:10px;flex-shrink:0;}
+@media(min-width:1024px){.app .rc04-explore-image {width:100%;height:140px;object-fit:cover;}}

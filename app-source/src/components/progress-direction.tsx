@@ -1,14 +1,19 @@
 "use client";
 import Link from "next/link";
+import { MuscleProgress } from "./training-planning";
+import { EmptyTrendArtwork } from "./ui/brand-artwork";
 import { WeeklySummary } from "./weekly-summary";
 import { ActivityTrend } from "./activity-trend";
 import { recoveryEntries } from "@/lib/recovery";
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Dumbbell, Beef, Moon, Footprints } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { addDays,round,visibleMeasurements } from "@/lib/domain";
 import { activeCycle,performance } from "@/lib/training-model";
-import { LineChart } from "./trends";
+import { LineChart, metricPoints } from "./trends";
+import { MobileSummary } from "./ui/mobile-summary";
+import { DesktopMetrics } from "./ui/desktop-metrics";
+import { DesktopTrends } from "./ui/desktop-charts";
 import { PageTitle } from "./daily";
 import { UiSurface } from "./ui/design-system";
 import { SegmentedControl } from "./ui/controls";
@@ -53,6 +58,13 @@ export function ProgressDirection({ date }: { date: string }) {
         .map((r) => [r.date, { ...r, sleep: r.value / 60 }]),
     ).values(),
   );
+  const proteinDays=metricPoints(state,"p").filter(p=>p.date>=start&&p.date<=date);
+  const sessionCount=sessionsInRange.filter(s=>s.status==="completed").length;
+  const avgProtein=proteinDays.length?String(round(proteinDays.reduce((a,p)=>a+p.value,0)/proteinDays.length)):"—";
+  const avgSleep=recoveries.length>=3?String(round(recoveries.reduce((a,r)=>a+r.sleep,0)/recoveries.length)):"—";
+  const avgSteps=stepsInRange.length?Math.round(stepsInRange.reduce((a,r)=>a+r.steps,0)/stepsInRange.length).toLocaleString("en-US"):"—";
+  const metrics=[{label:"完成訓練",value:String(sessionCount),unit:"場",Icon:Dumbbell},{label:"平均蛋白質（有紀錄日）",value:avgProtein,unit:"g",Icon:Beef},{label:"平均睡眠",value:avgSleep,unit:"h",Icon:Moon},{label:"平均步數",value:avgSteps,unit:"步",Icon:Footprints}];
+  const cycle = activeCycle(state);
   const pending = state.recommendations.find((r) => r.status === "pending");
   const status = gain
     ? improved.length
@@ -104,6 +116,8 @@ export function ProgressDirection({ date }: { date: string }) {
           points={weights.map((w) => ({ date: w.date, value: w.weight }))}
           unit="kg"
           large
+          key={range}
+          color="#77a95c"
         />
         {weights.length < 2 && (
           <Link className="progress-empty-action" href="/progress/body">
@@ -119,10 +133,12 @@ export function ProgressDirection({ date }: { date: string }) {
             : "圖表顯示所選期間的變化；是否調整，依下方獨立 Review 判斷。"}
         </p>
       </UiSurface>
+      <div className="rc03-insight-metrics" aria-label="所選期間摘要"><DesktopMetrics items={metrics.map(({Icon,...m})=>({...m,icon:Icon}))}/><MobileSummary items={metrics}/><small>平均值僅計入有紀錄日；睡眠至少需三日。週期目標與下方 Review 使用各自期間。</small></div>
+      <DesktopTrends state={state} date={date} start={start} responsive />
       <UiSurface className="progress-v3-photos" aria-label="身體照片日誌">
         <div className="progress-v3-section-header"><h2>Photos</h2><span>BODY JOURNAL</span></div>
         <div className="progress-v3-photo-empty">
-          <span aria-hidden="true">◇</span>
+          <EmptyTrendArtwork/>
           <p>尚無身體照片紀錄</p>
           <small>目前版本未提供照片上傳；不會顯示示意人物照片。</small>
         </div>
@@ -139,6 +155,7 @@ export function ProgressDirection({ date }: { date: string }) {
             ? Math.round(stepsInRange.reduce((sum, row) => sum + row.steps, 0) / stepsInRange.length).toLocaleString("en-US")
             : "—"}</strong></div>
       </UiSurface>
+      {cycle && <UiSurface className="rc03-insight-muscles card" aria-label="目前 Cycle 肌群進度"><h2>本輪肌群完成度</h2><small>本輪 Cycle 目標，獨立於上方日期區間。</small><MuscleProgress cycle={cycle}/></UiSurface>}
       <WeeklySummary date={date} />
       <ActivityTrend date={date} />
       <UiSurface className="review-panel" aria-label="進度檢視">

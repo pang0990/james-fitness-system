@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { UserRound, Target, Dumbbell, Droplets, HeartPulse, Bell, Palette, Globe, Accessibility, ShieldCheck, Database, ChevronRight, type LucideIcon } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth-context";
 import { frequencies, profileSchema } from "@/lib/domain";
@@ -88,6 +89,30 @@ const fields: Record<string, Definition[]> = {
     ["reduceTransparency", "減少透明效果", "checkbox", "false"],
   ],
 };
+type SettingEntry = { href: string; title: string; detail: string; icon: LucideIcon };
+const settingGroups: { title: string; entries: SettingEntry[] }[] = [
+  { title: "個人資料與目標", entries: [
+    {href:"profile",title:"個人資料",detail:"稱呼、年齡與計算使用性別",icon:UserRound},
+    {href:"body",title:"身體與目標",detail:"身高、體重及目前目標",icon:Target},
+    {href:"health",title:"健康資料",detail:"Apple Health 整合狀態",icon:HeartPulse},
+  ]},
+  { title: "健身偏好", entries: [
+    {href:"training",title:"訓練",detail:"休息計時、RIR 與訓練偏好",icon:Dumbbell},
+    {href:"nutrition",title:"營養與飲水",detail:"飲食限制與飲水快捷量",icon:Droplets},
+    {href:"recovery",title:"恢復與疼痛紀錄偏好",detail:"睡眠、疲勞與安全提醒",icon:HeartPulse},
+  ]},
+  { title: "個人化", entries: [
+    {href:"appearance",title:"外觀風格",detail:"目前介面與角色設定",icon:Palette},
+    {href:"general",title:"一般設定",detail:"時區設定",icon:Globe},
+    {href:"accessibility",title:"輔助使用",detail:"減少動態與透明效果",icon:Accessibility},
+    {href:"notifications",title:"站內提醒",detail:"缺漏紀錄提醒",icon:Bell},
+  ]},
+  { title: "帳號與資料", entries: [
+    {href:"account",title:"Google 帳號",detail:"登入及實際雲端同步狀態",icon:UserRound},
+    {href:"data",title:"備份與資料管理",detail:"匯出、匯入及本機副本",icon:Database},
+    {href:"data-privacy",title:"資料與隱私",detail:"資料保存方式及隱私說明",icon:ShieldCheck},
+  ]},
+];
 export function SettingsHub({
   path,
   notify,
@@ -101,25 +126,23 @@ export function SettingsHub({
   if (!key)
     return (
       <div className="daily-page settings-index">
-        <PageTitle title="設定" />
-        <section className="settings-index-group" aria-label="帳號與資料">
-          <h2>帳號與資料</h2>
-          <Link className="simple-row" href="/settings/account">Google 帳號 <span>›</span></Link>
-          <Link className="simple-row" href="/settings/data-privacy">資料與隱私 <span>›</span></Link>
+        <PageTitle title="設定" eyebrow="SETTINGS" />
+        <section className="card rc045-account-summary" aria-label="帳號摘要">
+          <div className="rc045-setting-icon"><UserRound size={22} aria-hidden="true"/></div>
+          <div><strong>{state.profile?.name || "我的帳號"}</strong>
+            <p>{user?.email ?? "尚未登入"}</p>
+            <small>{state.profile ? "管理你的個人設定與健身偏好" : "尚未完成個人資料設定"}</small>
+          </div>
+          <Link className="button secondary" href="/settings/account">帳號與同步 <ChevronRight size={16} aria-hidden="true"/></Link>
         </section>
-        <section className="settings-index-group" aria-label="個人化">
-          <h2>個人化</h2>
-          <Link className="simple-row" href="/settings/appearance">外觀風格 <span>›</span></Link>
-          <Link className="simple-row" href="/settings/general">一般設定 <span>›</span></Link>
-          <Link className="simple-row" href="/settings/accessibility">輔助使用 <span>›</span></Link>
-        </section>
-        <section className="settings-index-group" aria-label="健身偏好">
-          <h2>健身偏好</h2>
-          <Link className="simple-row" href="/settings/nutrition">營養與飲水 <span>›</span></Link>
-          <Link className="simple-row" href="/settings/training">訓練 <span>›</span></Link>
-           <Link className="simple-row" href="/settings/recovery">恢復與疼痛紀錄偏好 <span>›</span></Link>
-          <Link className="simple-row" href="/settings/notifications">站內提醒 <span>›</span></Link>
-        </section>
+        {settingGroups.map(group=><section key={group.title} className="settings-index-group" aria-label={group.title}>
+          <h2>{group.title}</h2>
+          {group.entries.map(({href,title,detail,icon:Icon})=><Link key={href} className="simple-row rc045-setting-row" href={"/settings/"+href}>
+            <span className="rc045-setting-icon"><Icon size={19} aria-hidden="true"/></span>
+            <div><strong>{title}</strong><small>{detail}</small></div>
+            <ChevronRight size={17} aria-hidden="true"/>
+          </Link>)}
+        </section>)}
         <div className="settings-index-footer">
           <Link href="/settings/about">關於 JFS · v{pkg.version} ›</Link>
         </div>
@@ -172,6 +195,10 @@ export function SettingsHub({
     );
   const defs = fields[key];
   if (!defs) return null;
+  if (!state.profile && ["profile","body"].includes(key)) return <div className="daily-page">
+    <PageTitle title={key==="profile"?"個人資料":"身體與目標"} eyebrow="SETTINGS"/>
+    <section className="card stack"><h2>尚未完成個人資料設定</h2><p>先完成首次設定，再編輯個人資料與身體目標。</p><Link href="/onboarding" className="button">完成首次設定</Link></section>
+  </div>;
   return (
     <div className="daily-page">
       <PageTitle title={pages[key as keyof typeof pages]} />
@@ -211,6 +238,7 @@ export function SettingsHub({
                     "frequency",
                     "timezone",
                     "waterTarget",
+                    "bodyFat",
                   ].includes(name)
                 ) {
                   if (name === "goal" && profile.goal !== val)
@@ -220,7 +248,9 @@ export function SettingsHub({
                       previousGoal: profile.goal,
                       date: new Date().toISOString(),
                     });
-                  Object.assign(profile, {
+                  if (name === "bodyFat") delete prefs.bodyFat;
+                  if (name === "bodyFat" && val === "") delete profile.bodyFat;
+                  else Object.assign(profile, {
                     [name]: name === "frequency" ? Number(val) : val,
                   });
                 } else prefs[name] = val;

@@ -1,5 +1,6 @@
 "use client";
 import { FoodLogger,NutritionWeek } from "./food-logger";
+import { NutritionWeekChart } from "./ui/nutrition-week-chart";
 import { NutritionDashboardV3 } from "./nutrition-dashboard-v3";
 import { validateNewMealInput } from "@/lib/nutrition-input";
 import type { MealSnapshot } from "@/lib/food-plate";
@@ -677,12 +678,15 @@ export function NutritionV2({
             })}
           </section>
           </div>
+          <div className="rc03-nutrition-side">
           <section className="journal-health" aria-label="每日健康紀錄">
             <h2>每日健康紀錄</h2>
             <button type="button" onClick={() => setHealth("water")}>飲水<strong>{waterTotal(state, selectedDate)} mL</strong></button>
             <button type="button" onClick={() => setHealth("weight")} aria-label="紀錄體重">體重<strong>{dayWeight == null ? "尚無紀錄" : dayWeight + " kg"}</strong></button>
             <button type="button" onClick={() => setHealth("sleep")} aria-label="紀錄恢復狀態">恢復<strong>{recoveryCount ? recoveryCount + " 筆紀錄" : "尚無紀錄"}</strong></button>
           </section>
+          {!inlineClose && <NutritionWeekChart state={state} date={selectedDate}/>}
+          </div>
           </div>
           {health === "water" && <Sheet title={selectedDate + " · 新增飲水"} onClose={() => setHealth(null)}>
             <form onSubmit={event => {

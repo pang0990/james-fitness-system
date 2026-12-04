@@ -16,7 +16,8 @@ test.beforeEach(async({page})=>{
 });
 test('resume shows session snapshot and does not create another session',async({page})=>{
  await page.goto('/training/');const hero=page.getByRole('region',{name:'進行中的訓練'});
- await expect(hero).toContainText('上肢訓練');await expect(hero).toContainText('胸推');await expect(hero).not.toContainText('新的課表名稱');await expect(hero).toContainText('已完成 1 /');
+ const snapshot=page.getByRole('region',{name:'今日課表'});
+ await expect(hero).toContainText('上肢訓練');await expect(snapshot).toContainText('胸推');await expect(hero).not.toContainText('新的課表名稱');await expect(snapshot).not.toContainText('新的課表名稱');await expect(hero).toContainText('已完成 1 /');
  await expect(page.getByRole('navigation',{name:'訓練快捷入口'}).getByRole('link')).toHaveCount(7);
  await page.getByRole('link',{name:'繼續訓練'}).click();await expect(page.getByRole('heading',{name:'上肢訓練',exact:true})).toBeVisible();
  expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).sessions.filter((s:any)=>s.status==='in_progress').length,key)).toBe(1);

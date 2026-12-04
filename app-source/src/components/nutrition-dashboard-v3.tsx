@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight,Plus,Utensils } from "lucide-react";
+import { ArrowRight,Plus,Utensils,Flame,Beef,Wheat,Droplet,BookOpen } from "lucide-react";
+import { DesktopMacroRing } from "./ui/desktop-charts";
+import { DesktopMetrics } from "./ui/desktop-metrics";
 import { useStore } from "@/lib/store";
 import { dayNames,mealTotals,resolveDay,visibleMeals } from "@/lib/domain";
 import { UiEmptyState } from "./ui/design-system";
@@ -26,9 +28,9 @@ export function NutritionDashboardV3({
   const over = remaining !== null && remaining < 0;
   const hasLog = meals.length > 0 || day.complete;
   const summary = [
-    {key: "p" as const, label:"蛋白質", abbr:"P"},
-    {key: "c" as const, label:"碳水", abbr:"C"},
-    {key: "f" as const, label:"脂肪", abbr:"F"},
+    {key: "p" as const, label:"蛋白質", abbr:"P",icon:Beef},
+    {key: "c" as const, label:"碳水", abbr:"C",icon:Wheat},
+    {key: "f" as const, label:"脂肪", abbr:"F",icon:Droplet},
   ];
 
   return <UiSurface className="nutrition-v3b" id="nutrition-calories" aria-label="今日營養摘要" data-testid="nutrition-v3b">
@@ -39,6 +41,10 @@ export function NutritionDashboardV3({
       </div>
       <span className="nutrition-v3b-daytype">{dayNames[day.dayType] ?? day.dayType}</span>
     </div>
+    <DesktopMetrics items={[
+      {label:"熱量",value:num(total.kcal),unit:"kcal",amount:total.kcal,target:target?.kcal,icon:Flame},
+      ...summary.map(({key,label,icon})=>({label,value:num(total[key]),unit:"g",amount:total[key],target:target?.[key],icon})),
+    ]} />
     <div className="nutrition-v3b-upper">
       <div className="nutrition-v3b-energy">
         <div className="nutrition-v3b-energy-ring" role="img"
@@ -52,7 +58,7 @@ export function NutritionDashboardV3({
         <div className="nutrition-v3b-energy-stats">
           <span>{over ? "超出目標" : "剩餘熱量"}</span>
           <div><strong>{remaining === null ? "—" : num(Math.abs(remaining))}</strong><small> kcal</small></div>
-          <p>{targetCal === null ? "尚未設定營養目標" : hasLog ? "依照目前紀錄計算" : "今天還沒有飲食紀錄"}</p>
+          {targetCal === null && <p>尚未設定營養目標</p>}
         </div>
       </div>
       <div className="nutrition-v3b-macros" aria-label="三大營養素紀錄">
@@ -60,7 +66,7 @@ export function NutritionDashboardV3({
           const goal = target?.[key] ?? null;
           const amount = total[key];
           const exceeded = goal !== null && amount > goal;
-          return <div key={key} className="nutrition-v3b-macro">
+          return <div key={key} className={"nutrition-v3b-macro rc03-macro-"+key}>
             <div className="nutrition-v3b-macro-top">
               <span><b>{abbr}</b> {label}</span>
               <strong>{num(amount)} <small>/ {goal !== null ? num(goal) : "—"} g</small></strong>
@@ -71,14 +77,16 @@ export function NutritionDashboardV3({
         })}
       </div>
     </div>
+    <DesktopMacroRing p={total.p} c={total.c} f={total.f} />
     <div className="nutrition-v3b-footer">
       <div className="nutrition-v3b-status">
         <Utensils size={15} aria-hidden="true" />
         {meals.length ? `今日 ${meals.length} 筆飲食紀錄` : "今天尚未記錄飲食"}
       </div>
+      <div className="rc03-nutrition-actions"><Link href="/nutrition/foods" className="text-link">常用食物</Link><Link href="/nutrition/recipes" className="text-link"><BookOpen size={16} aria-hidden="true"/> 食譜</Link>
       <UiButton tone="primary" className="nutrition-v3b-add" onClick={onAddMeal}>
         <Plus size={17} aria-hidden="true" /> 加入飲食
-      </UiButton>
+      </UiButton></div>
     </div>
     {!target && (
       <UiEmptyState title="尚未設定營養目標" description="設定目標後，這裡會呈現實際攝取與剩餘熱量。"

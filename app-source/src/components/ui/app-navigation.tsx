@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, Dumbbell, Home, Utensils, type LucideIcon } from "lucide-react";
+import { Activity, BookOpen, Compass, Dumbbell, Home, LibraryBig, Settings, Utensils, type LucideIcon } from "lucide-react";
 
 export const primaryNavigation: ReadonlyArray<{
   path: "today" | "nutrition" | "training" | "progress";
@@ -15,7 +15,8 @@ export const primaryNavigation: ReadonlyArray<{
   { path: "progress", label: "Insights", zh: "長期趨勢", icon: Activity },
 ];
 
-export function AppSidebar({ section }: { section: string }) {
+export function AppSidebar({ section, path = section }: { section: string; path?: string }) {
+  const selectedContent = path.startsWith("training/exercises") ? "/training/exercises" : path.startsWith("nutrition/recipes") ? "/nutrition/recipes" : ["knowledge","learn"].includes(section) ? "/knowledge" : section==="settings" ? "/settings" : section==="explore" ? "/explore" : "";
   return (
     <aside className="sidebar" aria-label="主要導覽側欄">
       <Link href="/today" className="brand" aria-label="James Fitness System，返回 Today">
@@ -28,11 +29,11 @@ export function AppSidebar({ section }: { section: string }) {
       <nav aria-label="桌面主導覽">
         {primaryNavigation.map(({ path, label, icon: Icon }) => (
           <Link
-            className={`nav-item ${section === path ? "active" : ""}`}
+            className={`nav-item ${!selectedContent && section === path ? "active" : ""}`}
             href={"/" + path}
             key={path}
             aria-label={label}
-            aria-current={section === path ? "page" : undefined}
+            aria-current={!selectedContent && section === path ? "page" : undefined}
             title={label}
           >
             <Icon size={17} aria-hidden="true" />
@@ -40,24 +41,40 @@ export function AppSidebar({ section }: { section: string }) {
           </Link>
         ))}
       </nav>
+      <nav className="desktop-v06-only desktop-v06-content-nav" aria-label="桌面內容導覽">
+        {([
+          ["/explore", "Explore", Compass],
+          ["/training/exercises", "動作資料庫", LibraryBig],
+          ["/knowledge", "健身誌", BookOpen],
+          ["/nutrition/recipes", "食譜", Utensils],
+          ["/settings", "設定", Settings],
+        ] as const).map(([href, label, Icon]) => <Link key={href} href={href} className={`nav-item ${selectedContent===href?"active":""}`} aria-current={selectedContent===href?"page":undefined}>
+          <Icon size={18} aria-hidden="true" /><span className="rail-label">{label}</span>
+        </Link>)}
+      </nav>
     </aside>
   );
 }
 
-export function AppBottomNavigation({ section }: { section: string }) {
+export function AppBottomNavigation({ section, path = section }: { section: string; path?: string }) {
+  const content = section === "explore" || section === "knowledge" || section === "learn" || path.startsWith("training/exercises") || path.startsWith("nutrition/recipes");
   return (
     <nav className="bottom-nav" aria-label="手機主導覽">
       {primaryNavigation.map(({ path, label, icon: Icon }) => (
         <Link
           key={path}
           href={"/" + path}
-          className={section === path ? "active" : ""}
-          aria-current={section === path ? "page" : undefined}
+          className={!content && section === path ? "active" : ""}
+          aria-current={!content && section === path ? "page" : undefined}
         >
           <Icon size={20} aria-hidden="true" />
           {label}
         </Link>
       ))}
+      <Link href="/explore" className={content ? "active" : ""} aria-current={content ? "page" : undefined}>
+        <Compass size={20} aria-hidden="true" />
+        Explore
+      </Link>
     </nav>
   );
 }
