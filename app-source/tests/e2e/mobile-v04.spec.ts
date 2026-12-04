@@ -1,4 +1,5 @@
 import { test, expect } from "./authenticated";
+import { textContrast } from "./text-contrast";
 
 const routes = ["today","nutrition","training","progress","settings","explore"] as const;
 for (const width of [320,360,390,430,768,1024,1440]) {
@@ -17,6 +18,11 @@ for (const width of [320,360,390,430,768,1024,1440]) {
       if(mobile){
         await expect(dock).toBeVisible();
         await expect(dock.getByRole("link")).toHaveCount(5);
+        const active = dock.locator('a[aria-current="page"]');
+        if (await active.count()) {
+          await expect(active).toHaveCount(1);
+          expect(await textContrast(active)).toBeGreaterThanOrEqual(4.5);
+        }
         await expect(root).toHaveCSS("background-color","rgb(244, 245, 243)");
         await expect(page.locator(".sidebar")).toBeHidden();
       } else {

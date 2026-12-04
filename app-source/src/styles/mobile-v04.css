@@ -33,7 +33,9 @@
     min-width:0; min-height:48px; padding:4px 1px; gap:4px; font-size:11px; line-height:1.2;
     border:0; border-radius:8px; color:var(--muted); white-space:nowrap;
   }
-  .app[data-mobile-design="v04"] > .bottom-nav > a.active {
+  /* Match the brand shell specificity: white text on the pale active pill fails contrast. */
+  .app[data-mobile-design="v04"] > .bottom-nav > a.active,
+  .app.jfs3-shell[data-mobile-design="v04"]:not(.workout-active) > .bottom-nav > a.active {
     background:#e1ead7; color:#355825;
   }
   .app[data-mobile-design="v04"].workout-active > .bottom-nav {display:none;}
