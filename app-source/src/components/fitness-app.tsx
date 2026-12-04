@@ -103,7 +103,7 @@ export function FitnessApp({ path }: { path: string }) {
           : `app jfs-desktop-v06 page-${section} ${["today", "nutrition", "training", "progress"].includes(section) ? "jfs3-shell" : ""}`
       }
     >
-      <AppSidebar section={section} />
+      <AppSidebar section={section} path={path} />
       <main className="main">
         <header className="topbar">
           <div className="breadcrumb" aria-label="目前所在頁面">
