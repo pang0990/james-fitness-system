@@ -438,7 +438,10 @@ export function TrainingFlow({
         <>
           <UiSurface className="training-v3-status" aria-label="訓練狀態">
             <div><p className="eyebrow">TRAINING 3.0</p><strong>{current.pausedAt?"已暫停":review?"完成確認":restStart!==null||rpStart!==null?"休息中":"訓練中"}</strong></div>
-            <span>{completedWorking} / {plannedWorking || "—"} 工作組</span>
+            <div className="rc044-workout-progress">
+              <span>{completedWorking} / {plannedWorking || "—"} 工作組</span>
+              {plannedWorking>0&&<progress aria-label="訓練工作組進度" max={plannedWorking} value={Math.min(completedWorking,plannedWorking)}/>}
+            </div>
             <span>{progress?.completedExercises} / {current.exercises.length} 動作達到計畫組數</span>
             {(!online || saving) && (
               <p role="status">{!online ? "離線 · 紀錄仍保存於此裝置" : "正在保存…"}</p>
@@ -631,6 +634,7 @@ export function TrainingFlow({
                   </div>
                   <Dumbbell className="exercise-symbol" size={40} />
                   <h2>{ex.name}</h2>
+                  <p className="rc044-exercise-progress">本動作 · {ex.sets.filter(s=>s.type==="working").length} / {ex.plannedSets??"—"} 工作組</p>
                   <p className="muted">{ex.muscle||"肌群尚未設定"}</p>
                   {ex.exerciseLibraryId&&<Link href={`/training/exercises/detail?id=${encodeURIComponent(ex.exerciseLibraryId)}`} className="text-link">動作詳情與示範 →</Link>}
                   {ex.plannedSets && (
@@ -672,6 +676,10 @@ export function TrainingFlow({
                       </label>
                     ))}
                   </details>
+                  <WorkoutSetEntry key={current.id+ex.id} session={current} exercise={ex} onSaved={id=>{
+                    setLastSavedId(id);
+                  }}/>
+                  <h3 className="rc044-history-heading">本次已記錄組次</h3>
                   <div className="set-history" aria-label="已記錄組次">
                     {ex.sets.filter(s=>!s.parentId || !ex.sets.some(p=>p.id===s.parentId)).map((set,i)=>(
                       <div className="set-group" key={set.id}>
@@ -697,6 +705,7 @@ export function TrainingFlow({
                       </div>
                     ))}
                   </div>
+                  {ex.sets.length===0&&<p className="rc044-history-empty">尚未記錄組次</p>}
                   {undoDeletion?.sessionId===current.id &&
                    undoDeletion.exerciseId===ex.id && (
                     <div role="status" className="set-undo-banner">
@@ -710,9 +719,6 @@ export function TrainingFlow({
                       }}>復原</button>
                     </div>
                   )}
-                  <WorkoutSetEntry key={current.id+ex.id} session={current} exercise={ex} onSaved={id=>{
-                    setLastSavedId(id);
-                  }}/>
                   {undoEdit?.sessionId===current.id && undoEdit.exerciseId===ex.id && <div className="set-undo-banner" role="status">
                     已修改組次
                     <button type="button" className="text-link" onClick={()=>{
@@ -786,7 +792,7 @@ export function TrainingFlow({
                   {rpStart===null?"開始 RP 短休息":"結束 RP 短休息"}
                 </button>
               </div>}
-                            <div className="rest-dock rest-dock-dual">
+                            <div className="rest-dock rest-dock-dual" data-active={restStart!==null}>
                 <Timer size={19}/>
                 <span>組間休息 {state.preferences?.autoRest!==false ? "· 自動" : "· 手動"}</span>
                 {restStart!==null&&<div className="rest-adjustments" aria-label="調整休息時間">{([15,30] as const).map(seconds=><button type="button" className="button secondary" key={seconds} disabled={!!current.pausedAt||restTarget>=3600} onClick={()=>extendRest(seconds)}>+{seconds} 秒</button>)}</div>}

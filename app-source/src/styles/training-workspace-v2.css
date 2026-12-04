@@ -132,3 +132,56 @@
 @media(min-width:1024px){
  .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .rc03-training-banner > .training-v3-start {grid-row:auto;}
 }
+
+/* RC04.4: keep real recording controls unobstructed; both timers retain their independent state. */
+.app.workout-active .training-v3 .training-v3-status {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px;margin-bottom:8px;}
+.app.workout-active .rc044-workout-progress {display:grid;gap:6px;min-width:0;font-variant-numeric:tabular-nums;}
+.app.workout-active .rc044-workout-progress progress {width:100%;height:8px;accent-color:#4c7437;}
+.app.workout-active .training-v3 .workout-heading {margin-bottom:8px;}
+.app.workout-active .training-v3 .exercise-focus {min-width:0;display:grid;gap:8px;padding:16px;}
+.app.workout-active .training-v3 .exercise-focus > :is(h2,p) {margin:0;}
+.app.workout-active .training-v3 .exercise-focus > h2 {font-size:24px;line-height:1.25;}
+.app.workout-active .rc044-exercise-progress {color:#e1ead7;font-size:13px;font-weight:600;}
+.app.workout-active .exercise-focus :is(.muted,.text-link) {color:#d1ddd4;}
+.app.workout-active .exercise-focus .workout-set-entry {margin-top:6px;gap:8px;}
+.app.workout-active .exercise-focus .workout-set-entry .field {gap:4px;margin:0;}
+.app.workout-active .exercise-focus .workout-set-entry input {min-height:52px;font-size:20px;font-variant-numeric:tabular-nums;}
+.app.workout-active .exercise-focus .workout-set-entry .workout-submit {min-height:48px;}
+.app.workout-active .exercise-focus .workout-previous-preview {padding:8px 10px;}
+.app.workout-active .exercise-focus .workout-previous-preview p {margin:0 0 4px;}
+.app.workout-active .exercise-focus .rc044-history-heading {font-size:14px;margin:8px 0 0;}
+.app.workout-active .exercise-focus .rc044-history-empty {color:#d1ddd4;font-size:12px;}
+.app.workout-active .exercise-focus .set-history {margin:0;gap:6px;}
+.app.workout-active .exercise-focus .session-set {border:1px solid #59665d;border-radius:9px;padding:10px;}
+.app.workout-active .exercise-focus .session-set-child {margin-left:12px;}
+.app.workout-active .training-v3-grid:has(.rest-dock) {padding-bottom:0;}
+.app.workout-active .training-v3-grid .rest-dock:not(.rp-short-rest),
+.app.workout-active .training-v3-grid .rp-short-rest[data-active="true"] {position:static;transform:none;inset:auto;width:auto;max-height:none;overflow:visible;z-index:auto;}
+.app.workout-active .training-v3-grid:has(.rp-short-rest[data-active="true"]) .rest-dock:not(.rp-short-rest) {display:flex;}
+.app.workout-active .training-v3-grid .rest-dock {padding:14px;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+.app.workout-active .training-v3-grid .rest-dock[data-active="true"] {border-color:#769d60;box-shadow:0 0 0 1px #769d60;}
+.app.workout-active .training-v3-grid .rest-dock .rest-times {min-width:0;justify-content:space-between;font-variant-numeric:tabular-nums;}
+.app.workout-active .training-v3-grid .rest-dock .rest-times strong {font-size:22px;line-height:1.2;}
+.app.workout-active .training-v3-grid .rest-dock button {min-height:44px;}
+@media(max-width:767px){
+ .app.workout-active .training-v3 .training-v3-status {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ .app.workout-active .training-v3 .training-v3-status > span {grid-column:1/-1;font-size:12px;}
+ .app.workout-active .training-v3 .training-v3-status > p {grid-column:1/-1;}
+ .app.workout-active .training-v3 .workout-heading {grid-template-columns:auto minmax(0,1fr) auto;gap:6px;font-size:12px;}
+ .app.workout-active .training-v3 .workout-heading > span {overflow-wrap:anywhere;}
+}
+.app.workout-active .training-v3-grid {min-width:0;grid-auto-rows:min-content;}
+.app.workout-active .training-v3-grid > * {min-width:0;}
+.app.workout-active .training-v3-grid .rest-dock {display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;}
+.app.workout-active .training-v3-grid .rest-dock > :is(.rest-times,.rest-adjustments,button) {grid-column:1/-1;width:100%;min-width:0;}
+.app.workout-active .training-v3-grid .rest-dock > .rest-adjustments {display:flex;flex-wrap:wrap;gap:8px;}
+.app.workout-active .training-v3-grid .rest-dock > .rest-adjustments button {flex:1;min-width:0;}
+.app.workout-active .training-v3-grid .rest-dock > .rest-times {display:flex;justify-content:space-between;}
+@media(min-width:1024px) and (max-width:1279px){
+ .app.workout-active .training-v3-grid {grid-template-columns:minmax(0,1fr);}
+ .app.workout-active .training-v3-grid > .exercise-focus,.app.workout-active .training-v3-grid > :not(.exercise-focus) {grid-column:1;grid-row:auto;}
+}
+@media(min-width:1280px){
+ .app.workout-active .training-v3-grid {grid-template-rows:repeat(4,min-content) 1fr;}
+ .app.workout-active .training-v3-grid > .exercise-focus {grid-row:1/span 5;}
+}
