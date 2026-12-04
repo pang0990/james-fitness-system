@@ -120,3 +120,15 @@
  .app[data-mobile-design="v04"] .training-workspace-v2 .training-home > .training-quick-links {order:7;}
  .app[data-mobile-design="v04"] .training-workspace-v2 .training-home > .training-home-tools {order:8;}
 }
+
+/* RC04.3 — full-data states: keep completed-session rows legible and actionable. */
+.app .training-workspace-v2 .training-completed-status {font-size:13px;font-weight:600;}
+.app .training-workspace-v2 .training-daily-sessions-heading h2 {margin:0 0 4px;}
+.app .training-workspace-v2 .training-daily-session {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:48px;border-top:1px solid var(--line);}
+.app .training-workspace-v2 .training-daily-session > span {display:grid;gap:4px;min-width:0;}
+.app .training-workspace-v2 .training-daily-session > span > strong {overflow-wrap:anywhere;}
+.app .training-workspace-v2 .training-daily-session small {color:var(--muted);}
+.app .training-workspace-v2 .training-daily-session > svg {flex-shrink:0;}
+@media(min-width:1024px){
+ .app.jfs-desktop-v06 .training-workspace-v2 .training-home.training-v3 > .rc03-training-banner > .training-v3-start {grid-row:auto;}
+}
