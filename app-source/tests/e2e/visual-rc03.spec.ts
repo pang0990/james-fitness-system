@@ -26,11 +26,10 @@ for (const width of [320,360,390,430,1024,1280,1440,1920]) {
         await expect(page.locator(".rc03-brand-banner")).toBeVisible();
         await expect(page.locator(".rc03-recent-training")).toBeVisible();
         await expect(page.locator(".training-week")).toBeVisible();
-        if(await page.locator(".rc03-training-table").count()) {
-          await expect(page.locator(".rc03-training-table")).toBeVisible();
-          if(desktop) await expect(page.locator(".rc03-exercise-head")).toBeVisible();
-          else await expect(page.locator(".rc03-exercise-head")).toBeHidden();
-        }
+        // This fixture has no plan or session; the empty panel must still render.
+        await expect(page.locator(".rc03-training-table")).toBeVisible();
+        await expect(page.locator(".rc03-training-table .training-v2-empty")).toBeVisible();
+        await expect(page.locator(".rc03-exercise-head")).toHaveCount(0);
       }else{
         await expect(page.locator(".direction-hero")).toBeVisible();
         await expect(page.locator(".rc03-insight-metrics")).toBeVisible();
